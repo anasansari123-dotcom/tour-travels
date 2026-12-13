@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import PolicyPage from "@/components/PolicyPage";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = { title: "Terms & Conditions", alternates: { canonical: "/terms-and-conditions" } };
+
+export default function Page() {
+  return (
+    <PolicyPage title="Terms & Conditions" titleHi="नियम और शर्तें" updated="1 December 2026" sections={[
+      { h: "1. Booking & payment", list: [
+        "A booking is confirmed only after receipt of the advance payment (usually 30% of the package cost).",
+        "The balance must be paid at least 15 days before departure, or as stated in your quotation.",
+        "Prices are per person on twin-sharing basis unless mentioned otherwise and are subject to availability.",
+        "GST and government taxes are charged as applicable.",
+      ] },
+      { h: "2. Itinerary changes", p: ["Mountain travel is affected by weather, landslides, road closures and government orders. We may change the itinerary, hotels or sightseeing order for your safety. Additional costs arising from such events (extra nights, alternate routes) are payable by the traveller."] },
+      { h: "3. Traveller responsibilities", list: [
+        "Carry valid government photo ID for all travellers.",
+        "Complete mandatory registrations (e.g. Char Dham Yatra registration) — we assist with these.",
+        "Inform us of any medical conditions before booking high-altitude tours.",
+        "Respect local customs, religious places and the environment.",
+      ] },
+      { h: "4. Hotels & vehicles", p: ["Hotel check-in/check-out times follow each property's policy. Vehicles are provided as per the itinerary; AC may be switched off on hill climbs. Vehicles are not at disposal beyond the planned sightseeing."] },
+      { h: "5. Liability", p: [`${site.name} acts as an agent for hotels, transporters and other service providers and is not liable for any injury, loss, damage, delay or irregularity caused by them or by events beyond our control (natural disasters, strikes, pandemics, etc.).`] },
+      { h: "6. Jurisdiction", p: ["All disputes are subject to the jurisdiction of courts in Dehradun, Uttarakhand."] },
+    ]} />
+  );
+}
