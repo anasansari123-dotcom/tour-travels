@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import PolicyPage from "@/components/PolicyPage";
-import { site } from "@/lib/site";
+import { DEFAULT_SETTINGS as contact, site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Cancellation & Refund Policy", alternates: { canonical: "/cancellation-refund-policy" } };
 
 export default function Page() {
   return (
-    <PolicyPage title="Cancellation & Refund Policy" titleHi="रद्दीकरण और धनवापसी नीति" updated="1 December 2026" sections={[
-      { h: "1. How to cancel", p: [`Cancellations must be sent in writing to ${site.email} or on WhatsApp. The date we receive your request is treated as the cancellation date.`] },
+    <PolicyPage title="Cancellation & Refund Policy" titleHi="रद्दीकरण और धनवापसी नीति" updated="16 December 2026" sections={[
+      { h: "1. How to cancel", p: [`Cancellations must be sent in writing to ${contact.email} or on WhatsApp. The date we receive your request is treated as the cancellation date.`] },
       { h: "2. Cancellation charges", table: [
         ["Days before departure", "Cancellation charge"],
         ["30 days or more", "10% of package cost"],

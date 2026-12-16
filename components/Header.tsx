@@ -1,68 +1,117 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { useLang } from "./Providers";
-import { MenuIcon, XIcon, PhoneIcon } from "./Icons";
-import { REGION_LIST } from "@/lib/regions";
-import { site } from "@/lib/site";
+import { useEffect, useRef, useState } from "react";
+import { useLang, useStore } from "./Providers";
+import WaLink from "./Wa";
+import { MenuIcon, XIcon, PhoneIcon, PinIcon } from "./Icons";
+import { site, WA_MESSAGES } from "@/lib/site";
+import type { DictKey } from "@/lib/i18n";
+
+/** Main navigation, in the order given in the brief (Part 2). */
+export const NAV: { href: string; k: DictKey }[] = [
+  { href: "/", k: "home" },
+  { href: "/yatras", k: "yatras" },
+  { href: "/experiences", k: "experiences" },
+  { href: "/travel-circle", k: "travelCircle" },
+  { href: "/upcoming-trips", k: "upcomingTrips" },
+  { href: "/activities", k: "activities" },
+  { href: "/customise-your-trip", k: "customise" },
+  { href: "/travel-journal", k: "journal" },
+  { href: "/about", k: "about" },
+  { href: "/contact", k: "contact" },
+];
 
 export default function Header() {
   const { t, lang, setLang, pick } = useLang();
+  const { settings } = useStore();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
 
+  // Hide only the top bar when scrolling down (logo + menu row stays); show it again when scrolling up, show it again when scrolling up.
+  const topRef = useRef<HTMLDivElement>(null);
+  const [hidden, setHidden] = useState(false);
+  const [topH, setTopH] = useState(0);
+
+  useEffect(() => {
+    const el = topRef.current;
+    if (!el) return;
+    const measure = () => setTopH(el.offsetHeight);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const delta = y - lastY;
+        if (y < 80) setHidden(false);
+        else if (delta > 6) setHidden(true);
+        else if (delta < -6) setHidden(false);
+        if (Math.abs(delta) > 6) lastY = y;
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const collapsed = hidden && !open;
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="header">
+    <header
+      className={`header ${collapsed ? "header-hidden" : ""}`}
+      style={{ "--top-h": `${topH}px` } as React.CSSProperties}
+    >
+      <div className="header-top" ref={topRef}>
       <div className="topbar">
         <div className="container topbar-inner">
-          <span>{pick("Government-registered tour operator · Dehradun", "सरकार द्वारा पंजीकृत टूर ऑपरेटर · देहरादून")}</span>
-          <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="topbar-phone">
-            <PhoneIcon size={14} /> {site.phone}
+          <span><PinIcon size={14} /> {pick("Departures from Dhikoli · Baghpat · Baraut · Khekra", "ढिकौली · बागपत · बड़ौत · खेकड़ा से रवानगी")}</span>
+          <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="topbar-phone">
+            <PhoneIcon size={14} /> {settings.phone}
           </a>
         </div>
       </div>
+      </div>
       <div className="container nav">
-        <Link href="/" className="logo" aria-label={site.name}>
-          <span className="logo-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="30" height="30"><path d="M2 26 L12 10 L17 17 L21 12 L30 26 Z" fill="currentColor" /><circle cx="24" cy="7" r="3" fill="var(--saffron)" /></svg>
-          </span>
-          <span className="logo-text">
-            {pick(site.name, site.nameHi)}
-            <small>Tours & Travels</small>
-          </span>
+        <Link href="/" className="logo" aria-label={site.fullName}>
+          <Image src={site.logo.src} alt={site.fullName} width={site.logo.width} height={site.logo.height} preload sizes="120px" className="logo-img" />
         </Link>
 
-        <nav className={`nav-links ${open ? "open" : ""}`} aria-label="Main">
-          <Link href="/" className={isActive("/") ? "active" : ""}>{t("home")}</Link>
-          <Link href="/packages" className={isActive("/packages") ? "active" : ""}>{t("packages")}</Link>
-          <div className="dropdown">
-            <button type="button" className="dropdown-toggle">{t("destinations")} ▾</button>
-            <div className="dropdown-menu">
-              {REGION_LIST.map((r) => (
-                <Link key={r.key} href={r.path} className={isActive(r.path) ? "active" : ""}>
-                  {pick(r.name, r.nameHi)} {t("tours")}
-                </Link>
-              ))}
-            </div>
+        <nav id="main-nav" className={`nav-links ${open ? "open" : ""}`} aria-label="Main">
+          <div className="container nav-links-inner">
+            {NAV.map((n) => (
+              <Link key={n.href} href={n.href} className={`${isActive(n.href) ? "active" : ""} ${n.href === "/travel-circle" ? "nav-circle" : ""}`}>
+                {t(n.k)}
+              </Link>
+            ))}
           </div>
-          <Link href="/blog" className={isActive("/blog") ? "active" : ""}>{t("blogs")}</Link>
-          <Link href="/about" className={isActive("/about") ? "active" : ""}>{t("about")}</Link>
-          <Link href="/contact" className={isActive("/contact") ? "active" : ""}>{t("contact")}</Link>
         </nav>
 
         <div className="nav-actions">
-          <div className="lang-toggle" role="group" aria-label="Language">
-            <button type="button" className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>EN</button>
-            <button type="button" className={lang === "hi" ? "on" : ""} onClick={() => setLang("hi")}>हिं</button>
+          <div className="lang-toggle" role="group" aria-label="Language / भाषा">
+            <button type="button" className={lang === "en" ? "on" : ""} aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
+            <button type="button" className={lang === "hi" ? "on" : ""} aria-pressed={lang === "hi"} onClick={() => setLang("hi")}>हिं</button>
           </div>
-          <Link href="/contact" className="btn btn-primary btn-sm hide-sm">{t("enquireNow")}</Link>
-          <button type="button" className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <WaLink message={WA_MESSAGES.general} className="btn btn-wa btn-sm hide-sm">WhatsApp</WaLink>
+          <button type="button" className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>
             {open ? <XIcon /> : <MenuIcon />}
           </button>
         </div>

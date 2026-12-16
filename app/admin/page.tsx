@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import AdminPanel from "@/components/admin/AdminPanel";
 
-export const metadata: Metadata = { title: "Admin – Manage Packages", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Admin – Manage Website", robots: { index: false, follow: false } };
 
 export default function AdminPage() {
   return <AdminPanel />;

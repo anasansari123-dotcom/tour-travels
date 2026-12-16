@@ -2,72 +2,58 @@ export type Lang = "en" | "hi";
 
 const dict = {
   home: { en: "Home", hi: "होम" },
+  yatras: { en: "Yatras", hi: "यात्राएँ" },
+  experiences: { en: "Experiences", hi: "एक्सपीरियंस" },
+  travelCircle: { en: "Travel Circle", hi: "ट्रैवल सर्कल" },
+  upcomingTrips: { en: "Upcoming Trips", hi: "आगामी यात्राएँ" },
+  activities: { en: "Activities", hi: "एक्टिविटी" },
+  customise: { en: "Customise Your Trip", hi: "अपनी यात्रा बनाएँ" },
+  journal: { en: "Travel Journal", hi: "ट्रैवल जर्नल" },
   about: { en: "About Us", hi: "हमारे बारे में" },
-  packages: { en: "Tour Packages", hi: "टूर पैकेज" },
-  allPackages: { en: "All Tour Packages", hi: "सभी टूर पैकेज" },
-  destinations: { en: "Destinations", hi: "गंतव्य" },
-  blogs: { en: "Travel Blogs", hi: "यात्रा ब्लॉग" },
   contact: { en: "Contact Us", hi: "संपर्क करें" },
+  faq: { en: "FAQs", hi: "सामान्य प्रश्न" },
+  delhi: { en: "Delhi Tours", hi: "दिल्ली टूर" },
   enquireNow: { en: "Enquire Now", hi: "पूछताछ करें" },
   whatsappEnquiry: { en: "Enquire on WhatsApp", hi: "व्हाट्सऐप पर पूछें" },
-  viewDetails: { en: "View Details", hi: "विवरण देखें" },
+  viewItinerary: { en: "View Itinerary", hi: "यात्रा कार्यक्रम देखें" },
+  viewDestination: { en: "View Destination", hi: "गंतव्य देखें" },
   viewAll: { en: "View all", hi: "सभी देखें" },
-  startingFrom: { en: "Starting from", hi: "शुरुआती कीमत" },
   perPerson: { en: "per person", hi: "प्रति व्यक्ति" },
+  priceOnRequest: { en: "Price on request", hi: "कीमत पूछें" },
+  datesSoon: { en: "Dates announced soon", hi: "तारीख़ जल्द घोषित होगी" },
+  nextDeparture: { en: "Next departure", hi: "अगली रवानगी" },
+  pickup: { en: "Pickup", hi: "पिकअप" },
+  pickupTbc: { en: "To be confirmed", hi: "पुष्टि होना बाकी" },
+  seatsLeft: { en: "seats left", hi: "सीटें बाकी" },
   days: { en: "Days", hi: "दिन" },
   nights: { en: "Nights", hi: "रातें" },
-  searchTitle: { en: "Where do you want to go?", hi: "आप कहाँ जाना चाहते हैं?" },
-  searchPlaceholder: { en: "Search Kedarnath, Manali, Jaipur…", hi: "केदारनाथ, मनाली, जयपुर खोजें…" },
-  anyDestination: { en: "Any destination", hi: "कोई भी गंतव्य" },
-  anyDuration: { en: "Any duration", hi: "कोई भी अवधि" },
+  searchTitle: { en: "Where Do You Want to Go?", hi: "आप कहाँ जाना चाहते हैं?" },
+  searchPlaceholder: { en: "Search Khatu Shyam, Manali, Jaipur…", hi: "खाटू श्याम, मनाली, जयपुर खोजें…" },
   search: { en: "Search", hi: "खोजें" },
-  popularPackages: { en: "Popular Tour Packages", hi: "लोकप्रिय टूर पैकेज" },
-  featuredPackages: { en: "Featured Packages", hi: "विशेष पैकेज" },
-  exploreBy: { en: "Explore by Destination", hi: "गंतव्य के अनुसार देखें" },
-  whyChoose: { en: "Why Choose Us?", hi: "हमें क्यों चुनें?" },
-  travelInfo: { en: "Important Travel Information", hi: "महत्वपूर्ण यात्रा जानकारी" },
-  latestBlogs: { en: "From Our Travel Blog", hi: "हमारे यात्रा ब्लॉग से" },
-  readMore: { en: "Read more", hi: "और पढ़ें" },
   overview: { en: "Overview", hi: "विवरण" },
-  highlights: { en: "Highlights", hi: "मुख्य आकर्षण" },
-  itinerary: { en: "Itinerary", hi: "यात्रा कार्यक्रम" },
+  highlights: { en: "Trip highlights", hi: "मुख्य आकर्षण" },
+  itinerary: { en: "Day-wise itinerary", hi: "दिन-वार कार्यक्रम" },
   inclusions: { en: "Inclusions", hi: "शामिल है" },
   exclusions: { en: "Exclusions", hi: "शामिल नहीं है" },
-  bestTime: { en: "Best time", hi: "सही समय" },
+  bestTime: { en: "Best time to visit", hi: "घूमने का सही समय" },
   day: { en: "Day", hi: "दिन" },
-  noResults: { en: "No packages match your search. Try another destination or send us an enquiry.", hi: "कोई पैकेज नहीं मिला। दूसरा गंतव्य आज़माएँ या हमें पूछताछ भेजें।" },
-  formName: { en: "Full name", hi: "पूरा नाम" },
-  formPhone: { en: "Phone number", hi: "फ़ोन नंबर" },
-  formDestination: { en: "Destination / Package", hi: "गंतव्य / पैकेज" },
-  formDate: { en: "Travel date", hi: "यात्रा की तारीख" },
-  formTravellers: { en: "No. of travellers", hi: "यात्रियों की संख्या" },
-  formMessage: { en: "Message", hi: "संदेश" },
   formSubmit: { en: "Send Enquiry", hi: "पूछताछ भेजें" },
   formSending: { en: "Sending…", hi: "भेजा जा रहा है…" },
-  formSuccess: { en: "Thank you! Our travel expert will call you within 2 hours.", hi: "धन्यवाद! हमारे विशेषज्ञ 2 घंटे में आपको कॉल करेंगे।" },
+  formSuccess: { en: "Thank you! We have received your enquiry and will contact you soon.", hi: "धन्यवाद! आपकी पूछताछ मिल गई है, हम जल्द संपर्क करेंगे।" },
+  formSuccessWa: { en: "For a faster reply, you can also send these details on WhatsApp.", hi: "जल्दी जवाब के लिए यही जानकारी व्हाट्सऐप पर भी भेज सकते हैं।" },
   formError: { en: "Something went wrong. Please try WhatsApp or call us.", hi: "कुछ गड़बड़ हुई। कृपया व्हाट्सऐप या कॉल करें।" },
-  getInTouch: { en: "Plan your trip with us", hi: "हमारे साथ यात्रा की योजना बनाएँ" },
   quickLinks: { en: "Quick Links", hi: "त्वरित लिंक" },
   policies: { en: "Policies", hi: "नीतियाँ" },
   privacy: { en: "Privacy Policy", hi: "गोपनीयता नीति" },
   terms: { en: "Terms & Conditions", hi: "नियम और शर्तें" },
   refund: { en: "Cancellation & Refund Policy", hi: "रद्दीकरण और धनवापसी नीति" },
-  heroCta: { en: "Explore Packages", hi: "पैकेज देखें" },
-  tours: { en: "Tours", hi: "टूर" },
-  allRegions: { en: "All", hi: "सभी" },
-  sortBy: { en: "Sort by", hi: "क्रमबद्ध करें" },
-  recommended: { en: "Recommended", hi: "अनुशंसित" },
-  priceLow: { en: "Price: low to high", hi: "कीमत: कम से अधिक" },
-  priceHigh: { en: "Price: high to low", hi: "कीमत: अधिक से कम" },
-  durationShort: { en: "Duration: shortest", hi: "अवधि: सबसे कम" },
-  packagesFound: { en: "packages found", hi: "पैकेज मिले" },
-  topPlaces: { en: "Top places", hi: "प्रमुख स्थान" },
+  readMore: { en: "Read more", hi: "और पढ़ें" },
   callUs: { en: "Call us", hi: "कॉल करें" },
   emailUs: { en: "Email us", hi: "ईमेल करें" },
-  visitUs: { en: "Visit us", hi: "हमसे मिलें" },
+  visitUs: { en: "Location", hi: "स्थान" },
   officeHours: { en: "Office hours", hi: "कार्यालय समय" },
-  bookingHelp: { en: "Need help booking?", hi: "बुकिंग में मदद चाहिए?" },
-  bookingHelpText: { en: "Talk to a local travel expert — we customise every itinerary.", hi: "स्थानीय यात्रा विशेषज्ञ से बात करें — हम हर यात्रा को आपके अनुसार बनाते हैं।" },
+  soloWelcome: { en: "Open for Solo Joiners", hi: "अकेले यात्रियों के लिए खुला" },
+  talkTo: { en: "Talk to ROAMRAHI", hi: "रोमराही से बात करें" },
 } as const;
 
 export type DictKey = keyof typeof dict;
@@ -78,4 +64,31 @@ export function translate(key: DictKey, lang: Lang): string {
 
 export function formatINR(n: number) {
   return "₹" + n.toLocaleString("en-IN");
+}
+
+export const STATUS_LABEL: Record<string, { en: string; hi: string }> = {
+  upcoming: { en: "Upcoming", hi: "आगामी" },
+  "enquiry-open": { en: "Enquiry Open", hi: "पूछताछ खुली" },
+  "booking-open": { en: "Booking Open", hi: "बुकिंग खुली" },
+  "filling-fast": { en: "Filling Fast", hi: "सीटें तेज़ी से भर रहीं" },
+  "fully-booked": { en: "Fully Booked", hi: "सभी सीटें भरीं" },
+  completed: { en: "Trip Completed", hi: "यात्रा पूर्ण" },
+};
+
+export const CATEGORY_LABEL: Record<string, { en: string; hi: string }> = {
+  yatras: { en: "Yatras", hi: "यात्राएँ" },
+  experiences: { en: "Experiences", hi: "एक्सपीरियंस" },
+  "travel-circle": { en: "Travel Circle", hi: "ट्रैवल सर्कल" },
+};
+
+export const TRIP_TYPE_LABEL: Record<string, { en: string; hi: string }> = {
+  group: { en: "Group departure", hi: "ग्रुप डिपार्चर" },
+  private: { en: "Private trip", hi: "प्राइवेट ट्रिप" },
+  family: { en: "Family trip", hi: "फ़ैमिली ट्रिप" },
+};
+
+export function formatDate(iso: string, lang: Lang, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }) {
+  const d = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", opts);
 }
