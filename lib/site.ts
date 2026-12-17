@@ -15,10 +15,10 @@ export const site = {
 
 /** Defaults; the owner can change these in /admin → Settings. */
 export const DEFAULT_SETTINGS: Settings = {
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919999999999",
-  phone: "+91 99999 99999",
-  email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "info@example.com",
-  address: "Dhikoli, Baghpat, Uttar Pradesh",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919286590380",
+  phone: "+91 92865 90380",
+  email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "roamrahi@gmail.com",
+  address: "Baghpat, Uttar Pradesh, India",
   instagram: "https://instagram.com/",
   facebook: "https://facebook.com/",
   youtube: "",

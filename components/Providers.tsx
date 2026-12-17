@@ -136,7 +136,13 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const savedLang = localStorage.getItem(KEYS.lang);
     if (savedLang === "hi" || savedLang === "en") setLangState(savedLang);
-    setSettings({ ...DEFAULT_SETTINGS, ...load<Partial<Settings>>(KEYS.settings, {}, isObj) });
+    const saved = load<Partial<Settings>>(KEYS.settings, {}, isObj);
+    // Drop placeholder contact details saved before the real ones were added.
+    if (saved.whatsapp === "919999999999") delete saved.whatsapp;
+    if (saved.phone === "+91 99999 99999") delete saved.phone;
+    if (saved.address === "Dhikoli, Baghpat, Uttar Pradesh") delete saved.address;
+    if (saved.email === "info@example.com") delete saved.email;
+    setSettings({ ...DEFAULT_SETTINGS, ...saved });
     setReady(true);
   }, []);
 

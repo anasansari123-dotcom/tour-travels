@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
 };
 
-export const viewport: Viewport = { themeColor: "#14532d", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#1b5e20", width: "device-width", initialScale: 1 };
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -35,6 +35,7 @@ const orgJsonLd = {
   url: site.url,
   logo: `${site.url}${site.logo.src}`,
   email: DEFAULT_SETTINGS.email,
+  telephone: DEFAULT_SETTINGS.phone,
   address: { "@type": "PostalAddress", addressLocality: "Baghpat", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
   areaServed: ["Dhikoli", "Baghpat", "Baraut", "Khekra", "India"],
 };

@@ -73,6 +73,13 @@ export default function Header() {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
+  const tel = `tel:${settings.phone.replace(/\s/g, "")}`;
+  const langToggle = (extra = "") => (
+    <div className={`lang-toggle ${extra}`} role="group" aria-label="Language / भाषा">
+      <button type="button" className={lang === "en" ? "on" : ""} aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
+      <button type="button" className={lang === "hi" ? "on" : ""} aria-pressed={lang === "hi"} onClick={() => setLang("hi")}>हिं</button>
+    </div>
+  );
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
@@ -84,9 +91,13 @@ export default function Header() {
       <div className="topbar">
         <div className="container topbar-inner">
           <span><PinIcon size={14} /> {pick("Departures from Dhikoli · Baghpat · Baraut · Khekra", "ढिकौली · बागपत · बड़ौत · खेकड़ा से रवानगी")}</span>
-          <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="topbar-phone">
-            <PhoneIcon size={14} /> {settings.phone}
-          </a>
+          <span className="topbar-right">
+            <span className="topbar-addr"><PinIcon size={14} /> {settings.address}</span>
+            <a href={tel} className="topbar-phone">
+              <PhoneIcon size={14} /> {settings.phone}
+            </a>
+          </span>
+          {langToggle("lang-topbar")}
         </div>
       </div>
       </div>
@@ -102,14 +113,16 @@ export default function Header() {
                 {t(n.k)}
               </Link>
             ))}
+            <div className="nav-mobile-cta">
+              <a href={tel} className="btn btn-primary"><PhoneIcon size={18} /> {pick("Call Now", "कॉल करें")}</a>
+              <WaLink message={WA_MESSAGES.general} className="btn btn-wa">WhatsApp</WaLink>
+              <p className="nav-mobile-addr"><PinIcon size={15} /> {settings.address}</p>
+            </div>
           </div>
         </nav>
 
         <div className="nav-actions">
-          <div className="lang-toggle" role="group" aria-label="Language / भाषा">
-            <button type="button" className={lang === "en" ? "on" : ""} aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
-            <button type="button" className={lang === "hi" ? "on" : ""} aria-pressed={lang === "hi"} onClick={() => setLang("hi")}>हिं</button>
-          </div>
+          {langToggle("lang-desktop")}
           <WaLink message={WA_MESSAGES.general} className="btn btn-wa btn-sm hide-sm">WhatsApp</WaLink>
           <button type="button" className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>
             {open ? <XIcon /> : <MenuIcon />}
