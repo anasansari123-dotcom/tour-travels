@@ -8,6 +8,9 @@ import { findDestination, shareImage } from "@/lib/server/seo-content";
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** Titles, descriptions and prices come from the database: refresh the built page every 10 minutes. */
+export const revalidate = 600;
+
 export function generateStaticParams() {
   return DEFAULT_DESTINATIONS.filter((d) => !d.href).map((d) => ({ slug: d.slug }));
 }
