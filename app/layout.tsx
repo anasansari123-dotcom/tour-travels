@@ -33,7 +33,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   verification: {
-    ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : {}),
+    // Google Search Console ownership tag (public by design). An env value overrides it.
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "07GbMa5witBO9q1SOfDKnI4mbTf68izpiRCKeSeLEoA",
     ...(process.env.NEXT_PUBLIC_BING_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } } : {}),
   },
 };
