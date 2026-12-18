@@ -26,6 +26,7 @@ export const MapIcon = stroke(<><path d="M14.1 5.9 9 3 3 6v15l6-3 6 3 6-3V3z" />
 export const CalendarIcon = stroke(<><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" /></>);
 export const CalendarCheckIcon = stroke(<><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" /></>);
 export const SearchIcon = stroke(<><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></>);
+export const LayersIcon = stroke(<><path d="m12 2 9 5-9 5-9-5 9-5z" /><path d="m3 12 9 5 9-5" /><path d="m3 17 9 5 9-5" /></>);
 export const MenuIcon = stroke(<path d="M4 6h16M4 12h16M4 18h16" />);
 export const XIcon = stroke(<path d="M18 6 6 18M6 6l12 12" />);
 export const PhoneIcon = stroke(<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />);

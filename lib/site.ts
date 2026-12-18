@@ -6,10 +6,21 @@ export const site = {
   nameHi: "रोमराही",
   tagline: "Har Safar, Ek Nayi Kahani.",
   taglineHi: "हर सफ़र, एक नई कहानी।",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  /**
+   * Public address of the site, used for canonical links, the sitemap and share previews.
+   * Set NEXT_PUBLIC_SITE_URL to the real domain (e.g. https://www.roamrahi.com). On Vercel the
+   * production domain is used automatically when it is not set.
+   */
+  url: (process.env.NEXT_PUBLIC_SITE_URL
+    || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "")
+    || "http://localhost:3000").replace(/\/+$/, ""),
   hours: "Mon – Sat, 10:00 AM – 7:00 PM",
-  /** Pickup / departure points customers can filter by. */
-  pickupPoints: ["Dhikoli", "Baghpat", "Baraut", "Khekra", "Delhi"],
+  /** Pickup / departure points (brief P0-A: Delhi | Baghpat | Baraut | Meerut). */
+  pickupPoints: ["Delhi", "Baghpat", "Baraut", "Meerut"],
+  /** Options in the forms' "Departure Location" field (brief Part 8). */
+  departureOptions: ["Baghpat", "Meerut", "Delhi", "Baraut", "Other"],
+  serviceArea: "Based in Baghpat, Uttar Pradesh | Serving Delhi NCR and beyond.",
+  serviceAreaHi: "बागपत, उत्तर प्रदेश से | दिल्ली NCR और आगे तक सेवा।",
   logo: { src: "/logo.jpeg", width: 1280, height: 853 },
 };
 
@@ -19,9 +30,17 @@ export const DEFAULT_SETTINGS: Settings = {
   phone: "+91 92865 90380",
   email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "roamrahi@gmail.com",
   address: "Baghpat, Uttar Pradesh, India",
-  instagram: "https://instagram.com/",
-  facebook: "https://facebook.com/",
+  // Brief P0-F: only the real ROAMRAHI profiles. Leave empty until the owner adds them in /admin → Settings;
+  // empty links are hidden everywhere on the site.
+  instagram: "",
+  facebook: "",
   youtube: "",
+  tripsTitle: "Your Next Journey Starts Here.",
+  tripsTitleHi: "आपका अगला सफ़र यहीं से शुरू होता है।",
+  tripsText: "Confirmed departures show their dates and prices. Planned trips are coming soon — register your interest to be told first.",
+  delhiPrices: {},
+  categories: [],
+  tripsTextHi: "तय यात्राओं की तारीख़ और कीमत दिखाई जाती है। योजनाबद्ध यात्राएँ जल्द आ रही हैं — सबसे पहले जानने के लिए अपनी रुचि दर्ज करें।",
 };
 
 export const VERTICALS = {
@@ -116,6 +135,8 @@ export const WA_MESSAGES = {
   circle:
     "Hello ROAMRAHI, I am interested in joining a Travel Circle group trip. Please share the upcoming departures, itinerary, price and joining details.",
   destination: (name: string) =>
-    `Hello ROAMRAHI, I am interested in your ${name} trip. Please share the available dates, itinerary, package price and booking details.`,
+    `Hello ROAMRAHI, I am interested in ${name}. Please share the available dates, itinerary, package price, inclusions and booking details.`,
+  activity: (name: string, location: string) =>
+    `Hello ROAMRAHI, I am interested in ${name} (${location}). Please share the availability, duration, price, safety requirements and booking details.`,
   expert: "Hello ROAMRAHI, I am not sure where to go. Please help me plan a trip.",
 };

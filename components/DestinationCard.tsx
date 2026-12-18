@@ -4,7 +4,9 @@ import Link from "next/link";
 import SmartImage from "./SmartImage";
 import { useLang } from "./Providers";
 import { destinationHref } from "@/lib/destinations";
-import { VERTICALS } from "@/lib/site";
+import { VERTICALS, WA_MESSAGES } from "@/lib/site";
+import WaLink from "./Wa";
+import { FromPrice } from "./FromPrice";
 import type { Destination } from "@/lib/types";
 
 export default function DestinationCard({ d, showCategory = true }: { d: Destination; showCategory?: boolean }) {
@@ -20,7 +22,11 @@ export default function DestinationCard({ d, showCategory = true }: { d: Destina
       <div className="dest-body">
         <h3><Link href={href}>{pick(d.name, d.nameHi)}</Link></h3>
         <p>{pick(d.oneLine, d.oneLineHi)}</p>
-        <Link href={href} className="link-arrow">{t("viewDestination")} →</Link>
+        {d.startingPrice ? <FromPrice amount={d.startingPrice} /> : null}
+        <div className="dest-actions">
+          <Link href={href} className="link-arrow">{t("viewDestination")} →</Link>
+          <WaLink message={WA_MESSAGES.destination(d.name)} className="btn btn-wa btn-xs" label={`WhatsApp enquiry: ${d.name}`}>{t("enquireNow")}</WaLink>
+        </div>
       </div>
     </article>
   );

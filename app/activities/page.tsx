@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import SmartImage from "@/components/SmartImage";
 import WaLink from "@/components/Wa";
 import { L } from "@/components/Providers";
 import { ACTIVITY_ICONS, CalendarIcon, ClockIcon, PinIcon, ShieldCheckIcon, UsersIcon, WalletIcon } from "@/components/Icons";
 import { ACTIVITIES } from "@/lib/content";
-import { IMAGES, img } from "@/lib/site";
-import { formatINR } from "@/lib/i18n";
+import Link from "next/link";
+import { IMAGES, img, WA_MESSAGES } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/activities",
   title: "Activities & Things To Do – Rafting, Paragliding, Safaris, Camping",
   description: "River rafting in Rishikesh, paragliding in Manali, camel safari in Jaisalmer, jungle safari in Jim Corbett, camping, trekking, boating, heritage walks and food experiences.",
-  alternates: { canonical: "/activities" },
-};
+});
 
 export default function ActivitiesPage() {
   return (
@@ -39,14 +40,18 @@ export default function ActivitiesPage() {
                   <dl className="facts-grid">
                     <div><dt><ClockIcon size={17} /> <L en="Duration" hi="अवधि" /></dt><dd>{a.duration}</dd></div>
                     <div><dt><CalendarIcon size={17} /> <L en="Seasonal availability" hi="मौसमी उपलब्धता" /></dt><dd>{a.season}</dd></div>
-                    <div><dt><WalletIcon size={17} /> <L en="Approximate price" hi="अनुमानित कीमत" /></dt><dd>{a.price ? formatINR(a.price) : <L en="Shared on enquiry once confirmed" hi="तय होने पर पूछताछ में बताई जाएगी" />}</dd></div>
-                    <div><dt><UsersIcon size={17} /> <L en="Operator" hi="ऑपरेटर" /></dt><dd>{a.operator ?? <L en="Authorised operator confirmed before booking" hi="बुकिंग से पहले अधिकृत ऑपरेटर तय किया जाएगा" />}</dd></div>
+                    <div><dt><UsersIcon size={17} /> <L en="Age / fitness" hi="उम्र / फ़िटनेस" /></dt><dd>{a.restrictions}</dd></div>
+                    <div><dt><WalletIcon size={17} /> <L en="Price" hi="कीमत" /></dt><dd><L en="Price on enquiry" hi="कीमत पूछताछ पर" /></dd></div>
                   </dl>
                   <h3 className="small-h"><ShieldCheckIcon size={17} /> <L en="Safety requirements" hi="सुरक्षा आवश्यकताएँ" /></h3>
                   <ul className="dot-list">{a.safety.map((s) => <li key={s}>{s}</li>)}</ul>
-                  <WaLink message={`Hello ROAMRAHI, I am interested in ${a.name} in ${a.location}. Please share availability, operator details and price.`} className="btn btn-wa btn-sm">
-                    <L en="Enquire on WhatsApp" hi="व्हाट्सऐप पर पूछें" />
-                  </WaLink>
+                  <p className="muted small"><L en="Arranged only through a suitable operator, with availability and safety confirmed before booking." hi="केवल उपयुक्त ऑपरेटर के ज़रिए, बुकिंग से पहले उपलब्धता और सुरक्षा की पुष्टि के साथ।" /></p>
+                  <div className="form-actions">
+                    <WaLink message={WA_MESSAGES.activity(a.name, a.location)} className="btn btn-wa btn-sm">
+                      <L en="Enquire / Book on WhatsApp" hi="व्हाट्सऐप पर पूछें / बुक करें" />
+                    </WaLink>
+                    <Link href={`/contact?destination=${encodeURIComponent(`${a.name} – ${a.location}`)}`} className="btn btn-outline btn-sm"><L en="Send an enquiry" hi="पूछताछ भेजें" /></Link>
+                  </div>
                 </div>
               </article>
             );

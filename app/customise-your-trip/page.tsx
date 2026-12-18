@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import EnquiryForm from "@/components/EnquiryForm";
 import WaLink from "@/components/Wa";
@@ -6,13 +7,17 @@ import { L } from "@/components/Providers";
 import { CalendarIcon, UsersIcon, WalletIcon } from "@/components/Icons";
 import { IMAGES, img, WA_MESSAGES } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/customise-your-trip",
   title: "Customise Your Trip – Your Dates, Your Group, Your Budget",
   description: "Tell ROAMRAHI your destination, dates, group size and budget, and get a trip planned around you. Yatras, family holidays, weekend getaways and group trips.",
-  alternates: { canonical: "/customise-your-trip" },
-};
+});
 
-export default function CustomisePage() {
+type Props = { searchParams: Promise<{ destination?: string | string[] }> };
+
+export default async function CustomisePage({ searchParams }: Props) {
+  const d = (await searchParams).destination;
+  const destination = (Array.isArray(d) ? d[0] : d)?.slice(0, 200) ?? "";
   return (
     <>
       <PageHero title="Your Dates. Your Group. Your Budget." titleHi="आपकी तारीख़। आपका ग्रुप। आपका बजट।" crumb="Customise Your Trip" crumbHi="अपनी यात्रा बनाएँ"
@@ -34,7 +39,7 @@ export default function CustomisePage() {
           </div>
           <div className="card form-card">
             <h2><L en="Plan My Trip" hi="मेरी यात्रा बनाएँ" /></h2>
-            <EnquiryForm kind="custom" />
+            <EnquiryForm kind="custom" defaultDestination={destination} />
           </div>
         </div>
       </section>

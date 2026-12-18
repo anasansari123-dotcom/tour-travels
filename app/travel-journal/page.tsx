@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import PageHero from "@/components/PageHero";
 import JournalBrowser from "@/components/JournalBrowser";
 import { IMAGES, img } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/travel-journal",
   title: "Travel Journal – Guides, Tips & Seasonal Ideas",
   description: "Religious travel guides, Uttarakhand, Himachal, Rajasthan and Delhi guides, weekend ideas, solo and group travel tips, safety and packing guides.",
-  alternates: { canonical: "/travel-journal" },
-};
+});
 
 export default function JournalPage() {
   return (

@@ -4,7 +4,7 @@ import SearchBox from "@/components/SearchBox";
 import { L } from "@/components/Providers";
 import { DestinationGrid, TripGrid } from "@/components/Grids";
 import {
-  ActivitiesStrip, ChooseJourney, CircleBanner, JournalLatest, PlanBand, SectionHead, TravellerStories, WhyChoose,
+  ActivitiesStrip, ChooseJourney, DelhiToursStrip, CircleBanner, JournalLatest, PlanBand, SectionHead, TravellerStories, TripsSectionHead, WhyChoose,
 } from "@/components/Sections";
 import { ArrowRightIcon, PinIcon } from "@/components/Icons";
 import { IMAGES, img, site, VERTICALS } from "@/lib/site";
@@ -39,13 +39,15 @@ export default function HomePage() {
               <L en="Spiritual yatras, hill getaways, family holidays and group trips — planned around your interests, dates and budget."
                 hi="आध्यात्मिक यात्राएँ, पहाड़ों की सैर, पारिवारिक छुट्टियाँ और ग्रुप ट्रिप — आपकी रुचि, तारीख़ और बजट के अनुसार।" />
             </p>
-            <div className="hero-cta">
-              <Link href="/customise-your-trip" className="btn btn-gold"><L en="Plan Your Trip" hi="अपनी यात्रा बनाएँ" /> <ArrowRightIcon size={18} /></Link>
-              <Link href="/upcoming-trips" className="btn btn-ghost-light"><L en="Upcoming Trips" hi="आगामी यात्राएँ" /></Link>
+            <div className="hero-cta hero-cta-4">
+              <Link href="/yatras" className="btn btn-gold"><L en="Explore Yatras" hi="यात्राएँ देखें" /></Link>
+              <Link href="/experiences" className="btn btn-gold"><L en="Explore Experiences" hi="एक्सपीरियंस देखें" /></Link>
+              <Link href="/travel-circle" className="btn btn-ghost-light"><L en="Join Travel Circle" hi="ट्रैवल सर्कल से जुड़ें" /></Link>
+              <Link href="/customise-your-trip" className="btn btn-ghost-light"><L en="Plan Your Trip" hi="अपनी यात्रा प्लान करें" /> <ArrowRightIcon size={18} /></Link>
             </div>
             <p className="hero-pickup">
               <PinIcon size={15} />
-              <L en={`Pickup from ${site.pickupPoints.join(" · ")}`} hi="ढिकौली · बागपत · बड़ौत · खेकड़ा · दिल्ली से पिकअप" />
+              <L en={`Departures from ${site.pickupPoints.join(" | ")}`} hi="दिल्ली | बागपत | बड़ौत | मेरठ से रवानगी" />
             </p>
           </div>
 
@@ -89,10 +91,7 @@ export default function HomePage() {
       {/* Section 4 – Upcoming trips */}
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow="Upcoming Trips" eyebrowHi="आगामी यात्राएँ" title="Your Next Journey Starts Here." titleHi="आपका अगला सफ़र यहीं से शुरू होता है।"
-            text="Confirmed dates, prices and seats are shown as soon as each departure is finalised."
-            textHi="हर यात्रा तय होते ही उसकी तारीख़, कीमत और सीटें यहाँ दिखाई जाती हैं।"
-            href="/upcoming-trips" linkEn="All trips & filters" linkHi="सभी यात्राएँ और फ़िल्टर" />
+          <TripsSectionHead />
           <TripGrid featured limit={6} />
         </div>
       </section>
@@ -105,8 +104,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 6 – Activities */}
+      {/* Delhi Tours entry point (brief Part 3 & 5) */}
       <section className="section">
+        <div className="container">
+          <SectionHead eyebrow="Delhi Tours" eyebrowHi="दिल्ली टूर" title="Delhi – The Capital Experience" titleHi="दिल्ली – राजधानी का अनुभव"
+            text="Six Delhi sightseeing tours with pickup from Delhi, Baghpat, Baraut or Meerut — heritage, New Delhi, spiritual, food and shopping, or your own plan."
+            textHi="दिल्ली, बागपत, बड़ौत या मेरठ से पिकअप के साथ छह दिल्ली टूर — हेरिटेज, नई दिल्ली, आध्यात्मिक, खाना-शॉपिंग, या आपकी अपनी योजना।"
+            href="/delhi" linkEn="All Delhi Tours" linkHi="सभी दिल्ली टूर" />
+          <DelhiToursStrip />
+        </div>
+      </section>
+
+      {/* Section 6 – Activities */}
+      <section className="section section-alt">
         <div className="container">
           <SectionHead eyebrow="Activities & Experiences" eyebrowHi="एक्टिविटी और अनुभव" title="Experiences worth exploring" titleHi="अनुभव जो ज़रूर लेने चाहिए"
             text="Every activity is arranged only through suitable, authorised operators with the right safety arrangements."
@@ -117,12 +127,12 @@ export default function HomePage() {
       </section>
 
       {/* Sections 7 – Customise & talk to an expert */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section">
         <div className="container"><PlanBand /></div>
       </section>
 
       {/* Section 8 – Why choose */}
-      <section className="section section-alt">
+      <section className="section">
         <div className="container why-split">
           <div>
             <span className="eyebrow"><L en="Why choose us" hi="हमें क्यों चुनें" /></span>
@@ -134,7 +144,7 @@ export default function HomePage() {
       </section>
 
       {/* Section 9 – Travel journal */}
-      <section className="section">
+      <section className="section section-alt">
         <div className="container">
           <SectionHead eyebrow="Travel Journal" eyebrowHi="ट्रैवल जर्नल" title="Guides, tips & seasonal ideas" titleHi="गाइड, सुझाव और मौसमी विचार" href="/travel-journal" />
           <JournalLatest />
@@ -142,7 +152,7 @@ export default function HomePage() {
       </section>
 
       {/* Section 10 – Traveller stories */}
-      <section className="section section-alt">
+      <section className="section">
         <div className="container">
           <SectionHead eyebrow="Traveller Stories" eyebrowHi="यात्रियों की कहानियाँ" title="Real journeys, real people" titleHi="असली सफ़र, असली लोग" />
           <TravellerStories />

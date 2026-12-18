@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import EnquiryForm from "@/components/EnquiryForm";
@@ -9,21 +10,21 @@ import { SafetyNote, SectionHead } from "@/components/Sections";
 import {
   BackpackIcon, CalendarCheckIcon, CameraIcon, HandshakeIcon, HeadphonesIcon, MessagesIcon, ShieldCheckIcon, TentIcon, UserPlusIcon, UsersIcon,
 } from "@/components/Icons";
-import { CIRCLE_CATEGORIES, CIRCLE_SAFETY, FAQS } from "@/lib/content";
+import { CIRCLE_CATEGORIES, CIRCLE_HOW, CIRCLE_SAFETY, FAQS } from "@/lib/content";
 import { IMAGES, img, VERTICALS, WA_MESSAGES } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/travel-circle",
   title: "ROAMRAHI Travel Circle – Solo Joiners & Social Group Travel",
-  description: "Strangers Today. Friends Tomorrow. Join organised group departures as a solo traveller: weekend trips to Rishikesh, Mussoorie, Kasol and Manali with a trip coordinator.",
-  alternates: { canonical: "/travel-circle" },
-};
+  description: "Strangers Today. Friends Tomorrow. Akele Aao, Naye Dost Banao, Yaadein Saath Le Jao. Join ROAMRAHI group departures as a solo traveller — how it works, room-sharing, safety and conduct guidelines.",
+});
 
 const HIGHLIGHTS: [typeof UsersIcon, string, string][] = [
   [BackpackIcon, "No travel partner required.", "किसी साथी की ज़रूरत नहीं।"],
   [UserPlusIcon, "Individual travellers can join group departures.", "अकेले यात्री ग्रुप डिपार्चर से जुड़ सकते हैं।"],
   [HandshakeIcon, "Meet fellow travellers.", "साथी यात्रियों से मिलें।"],
   [TentIcon, "Planned itineraries and group activities.", "तय कार्यक्रम और ग्रुप एक्टिविटी।"],
-  [HeadphonesIcon, "Dedicated trip coordinator.", "समर्पित ट्रिप कोऑर्डिनेटर।"],
+  [HeadphonesIcon, "A trip coordinator travels with the group.", "ग्रुप के साथ एक ट्रिप कोऑर्डिनेटर रहता है।"],
   [CalendarCheckIcon, "Clear departure details and package information.", "रवानगी और पैकेज की साफ़ जानकारी।"],
 ];
 const CAT_ICONS = [BackpackIcon, HandshakeIcon, CalendarCheckIcon, TentIcon, CameraIcon];
@@ -65,7 +66,7 @@ export default function TravelCirclePage() {
                 <div key={c.name} className="feature">
                   <div className="feature-icon circle-icon"><Icon size={24} /></div>
                   <h3><L en={c.name} hi={c.nameHi} /></h3>
-                  <p>{c.text}</p>
+                  <p><L en={c.text} hi={c.textHi} /></p>
                   {i === 4 && <span className="mini-label">Coming later</span>}
                 </div>
               );
@@ -74,23 +75,41 @@ export default function TravelCirclePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="how-it-works">
+        <div className="container">
+          <SectionHead eyebrow="How it works" eyebrowHi="कैसे काम करता है" title="Joining Travel Circle, step by step" titleHi="ट्रैवल सर्कल से जुड़ना, क़दम-दर-क़दम" />
+          <div className="grid grid-3">
+            {CIRCLE_HOW.map((h) => (
+              <div key={h.title} className="feature how-card">
+                <h3><L en={h.title} hi={h.titleHi} /></h3>
+                <p><L en={h.text} hi={h.textHi} /></p>
+              </div>
+            ))}
+          </div>
+          <div className="feature how-card how-wide">
+            <h3><L en="Cancellation and refund rules" hi="रद्दीकरण और रिफ़ंड नियम" /></h3>
+            <p><L en="Travel Circle trips follow our Cancellation & Refund Policy: 10% charge at 30+ days before departure, 25% at 15–29 days, 50% at 7–14 days and 100% at less than 7 days or no-show, plus any non-refundable supplier costs. If ROAMRAHI cancels a departure, you get a full refund of what you paid us or can move to another date." hi="ट्रैवल सर्कल यात्राएँ हमारी रद्दीकरण और धनवापसी नीति के अनुसार चलती हैं: रवानगी से 30+ दिन पहले 10%, 15–29 दिन पर 25%, 7–14 दिन पर 50% और 7 दिन से कम या न आने पर 100% शुल्क, साथ में नॉन-रिफ़ंडेबल सप्लायर लागत। अगर रोमराही यात्रा रद्द करता है, तो आपकी दी गई पूरी राशि वापस या दूसरी तारीख़ मिलती है।" /> <Link href="/cancellation-refund-policy" className="link-arrow"><L en="Full policy" hi="पूरी नीति" /> →</Link></p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-alt">
         <div className="container">
           <SectionHead eyebrow="Group departures" eyebrowHi="ग्रुप डिपार्चर" title="Travel Circle trips" titleHi="ट्रैवल सर्कल यात्राएँ"
-            text="Suggested first destinations: Rishikesh, Mussoorie, Kasol and Manali. Dates, prices and seats are published once each departure is confirmed."
-            textHi="पहली सुझाई गई जगहें: ऋषिकेश, मसूरी, कसोल और मनाली। तारीख़, कीमत और सीटें हर यात्रा तय होने पर प्रकाशित होंगी।"
+            text="Planned first destinations: Rishikesh, Mussoorie, Kasol and Manali. Dates and prices will be announced soon — register your interest to be told first."
+            textHi="पहली योजनाबद्ध जगहें: ऋषिकेश, मसूरी, कसोल और मनाली। तारीख़ और कीमत जल्द घोषित होंगी — सबसे पहले जानने के लिए अपनी रुचि दर्ज करें।"
             href="/upcoming-trips?category=travel-circle" linkEn="Filter group trips" linkHi="ग्रुप ट्रिप फ़िल्टर करें" />
           <TripGrid category="travel-circle" />
         </div>
       </section>
 
-      <section className="section section-alt" id="safety">
+      <section className="section" id="safety">
         <div className="container safety-split">
           <div>
-            <span className="eyebrow"><ShieldCheckIcon size={16} /> <L en="Safety, trust & group travel guidelines" hi="सुरक्षा, भरोसा और ग्रुप यात्रा दिशानिर्देश" /></span>
+            <span className="eyebrow"><ShieldCheckIcon size={16} /> <L en="Safety and conduct guidelines" hi="सुरक्षा और आचरण दिशानिर्देश" /></span>
             <h2><L en="Travelling with people you have just met should feel safe." hi="नए लोगों के साथ यात्रा सुरक्षित महसूस होनी चाहिए।" /></h2>
-            <p className="muted"><L en="Here is what every Travel Circle departure is built around. The exact arrangements (ID checks, rooms, insurance) are written on each trip page, so you know before you book." hi="हर ट्रैवल सर्कल यात्रा इन्हीं बातों पर आधारित है। सटीक व्यवस्था (पहचान जाँच, कमरे, बीमा) हर ट्रिप पेज पर लिखी होती है, ताकि बुकिंग से पहले आपको पता हो।" /></p>
-            <p className="muted small"><L en="We do not promise that every participant is personally verified, or that a trip is women-only, unless that trip page says so." hi="जब तक ट्रिप पेज पर न लिखा हो, हम यह वादा नहीं करते कि हर प्रतिभागी व्यक्तिगत रूप से सत्यापित है या यात्रा केवल महिलाओं के लिए है।" /></p>
+            <p className="muted"><L en="Every traveller agrees to these guidelines when booking. They apply to everyone on the trip." hi="हर यात्री बुकिंग के समय इन नियमों को मानता है। ये यात्रा में सभी पर लागू होते हैं।" /></p>
+            <p className="muted small"><L en="ROAMRAHI does not run background checks on travellers, and a trip is women-only only if its trip page says so." hi="रोमराही यात्रियों की बैकग्राउंड जाँच नहीं करता, और कोई यात्रा केवल महिलाओं के लिए तभी है जब उसके ट्रिप पेज पर ऐसा लिखा हो।" /></p>
           </div>
           <ul className="check-list yes safety-list">
             {CIRCLE_SAFETY.map(([en, hi]) => <li key={en}><ShieldCheckIcon size={18} /> <L en={en} hi={hi} /></li>)}
@@ -98,7 +117,7 @@ export default function TravelCirclePage() {
         </div>
       </section>
 
-      <section className="section" id="join">
+      <section className="section section-alt" id="join">
         <div className="container join-split">
           <div>
             <span className="eyebrow"><MessagesIcon size={16} /> <L en="Travel Circle enquiry" hi="ट्रैवल सर्कल पूछताछ" /></span>

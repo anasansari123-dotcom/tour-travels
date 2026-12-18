@@ -1,7 +1,7 @@
 import { IMAGES, img } from "./site";
 import type { BlogPost } from "./types";
 
-export const BLOGS: BlogPost[] = [
+const POSTS: BlogPost[] = [
   {
     slug: "khatu-shyam-salasar-balaji-guide",
     title: "Khatu Shyam Ji & Salasar Balaji: Planning Your Yatra",
@@ -148,4 +148,87 @@ export const BLOGS: BlogPost[] = [
       "ऊँचाई की बीमारी के लक्षण पहचानें — सिरदर्द, मतली, चक्कर। तुरंत ट्रेक लीडर को बताएँ।",
     ],
   },
+  {
+    slug: "kainchi-dham-nainital-mukteshwar-trip",
+    title: "Kainchi Dham, Nainital and Mukteshwar: A 4-Day Trip Plan",
+    titleHi: "कैंची धाम, नैनीताल और मुक्तेश्वर: 4 दिन की यात्रा योजना",
+    excerpt: "How to combine darshan at Kainchi Dham with Nainital's lakes and the quiet hills of Mukteshwar, and when to avoid the crowds.",
+    excerptHi: "कैंची धाम दर्शन को नैनीताल की झीलों और मुक्तेश्वर की शांत पहाड़ियों के साथ कैसे जोड़ें, और भीड़ से कब बचें।",
+    image: img(IMAGES.nainitalLake, 900),
+    date: "2026-12-18",
+    readMin: 4,
+    category: "Uttarakhand Travel Guides",
+    related: ["kainchi-dham", "nainital", "mukteshwar-temple", "mukteshwar"],
+    body: [
+      "Kainchi Dham is the ashram of Neem Karoli Baba on the Nainital–Almora road, about 17–20 km from Nainital. Mukteshwar is about 50 km from Nainital, and the Mukteshwar Mahadev temple sits at the top of the town.",
+      "A comfortable plan from Delhi NCR is four days: Day 1 drive to Nainital (about 7–9 hours by road, depending on traffic); Day 2 Kainchi Dham darshan in the morning and Bhimtal or Nainital lake in the afternoon; Day 3 Mukteshwar — the temple and Chauli ki Jali viewpoint; Day 4 return.",
+      "Crowds: 15 June is the ashram's foundation day and draws very large crowds, with traffic controls on the road. Weekends and holidays are also busy. Weekday mornings are calmest.",
+      "Best time: March to June and September to November. Winter is cold with occasional snow at Mukteshwar; the monsoon (July–August) can bring landslides and road closures.",
+      "Dress modestly at the ashram, follow the ashram's rules on photography, and keep the darshan queue moving.",
+    ],
+    bodyHi: [
+      "कैंची धाम नैनीताल–अल्मोड़ा रोड पर नीम करोली बाबा का आश्रम है, जो नैनीताल से लगभग 17–20 किमी दूर है। मुक्तेश्वर नैनीताल से लगभग 50 किमी है और मुक्तेश्वर महादेव मंदिर शहर के सबसे ऊपर स्थित है।",
+      "दिल्ली NCR से आरामदायक योजना चार दिन की है: पहला दिन नैनीताल तक सड़क यात्रा (ट्रैफ़िक के अनुसार लगभग 7–9 घंटे); दूसरा दिन सुबह कैंची धाम दर्शन और दोपहर भीमताल या नैनी झील; तीसरा दिन मुक्तेश्वर — मंदिर और चौली की जाली; चौथा दिन वापसी।",
+      "भीड़: 15 जून आश्रम का स्थापना दिवस है, उस दिन बहुत भीड़ होती है और सड़क पर ट्रैफ़िक नियंत्रण रहता है। वीकेंड और छुट्टियों में भी भीड़ रहती है। सप्ताह के दिनों की सुबह सबसे शांत रहती है।",
+      "सही समय: मार्च से जून और सितंबर से नवंबर। सर्दियों में ठंड रहती है और मुक्तेश्वर में कभी-कभी बर्फ़ गिरती है; मानसून (जुलाई–अगस्त) में भूस्खलन और रास्ते बंद हो सकते हैं।",
+      "आश्रम में शालीन कपड़े पहनें, फ़ोटोग्राफ़ी के नियम मानें और दर्शन की कतार में सहयोग करें।",
+    ],
+  },
+  {
+    slug: "delhi-sightseeing-guide",
+    title: "Delhi Sightseeing Guide: What to See in One Day",
+    titleHi: "दिल्ली दर्शन गाइड: एक दिन में क्या देखें",
+    excerpt: "A practical one-day route through Old and New Delhi, which monuments are closed on Mondays, and what to carry.",
+    excerptHi: "पुरानी और नई दिल्ली का एक दिन का व्यावहारिक रूट, सोमवार को कौन-से स्मारक बंद रहते हैं, और क्या साथ रखें।",
+    image: img(IMAGES.indiaGate, 900),
+    date: "2026-12-18",
+    readMin: 4,
+    category: "Delhi Travel Guides",
+    related: ["delhi"],
+    body: [
+      "Start early. A one-day route that works well: Red Fort and Chandni Chowk in the morning, Raj Ghat, then India Gate and Kartavya Path, Humayun's Tomb after lunch, and Qutub Minar in the late afternoon.",
+      "Closed on Mondays: Red Fort, Akshardham and the Lotus Temple. Humayun's Tomb, Qutub Minar and India Gate are open every day. Many Chandni Chowk shops close on Sundays.",
+      "Tickets: Red Fort, Humayun's Tomb, Qutub Minar and Purana Qila have ASI entry tickets that can be bought online. Akshardham is free to enter, but phones and bags are not allowed inside — use the cloakroom.",
+      "Rashtrapati Bhavan and Parliament House are usually seen from outside; visits inside depend on public access rules and advance booking.",
+      "Carry water, a cap and comfortable shoes, and keep a photo ID handy. Dress modestly for gurudwaras, temples and Jama Masjid, and cover your head at Gurudwara Bangla Sahib.",
+    ],
+    bodyHi: [
+      "जल्दी शुरू करें। एक दिन का अच्छा रूट: सुबह लाल क़िला और चाँदनी चौक, फिर राजघाट, इंडिया गेट और कर्तव्य पथ, दोपहर बाद हुमायूँ का मक़बरा और शाम को क़ुतुब मीनार।",
+      "सोमवार को बंद: लाल क़िला, अक्षरधाम और लोटस टेंपल। हुमायूँ का मक़बरा, क़ुतुब मीनार और इंडिया गेट रोज़ खुले रहते हैं। चाँदनी चौक की कई दुकानें रविवार को बंद रहती हैं।",
+      "टिकट: लाल क़िला, हुमायूँ का मक़बरा, क़ुतुब मीनार और पुराना क़िला के ASI टिकट ऑनलाइन भी मिलते हैं। अक्षरधाम में प्रवेश मुफ़्त है, पर अंदर फ़ोन और बैग ले जाना मना है — क्लोकरूम का उपयोग करें।",
+      "राष्ट्रपति भवन और संसद भवन आमतौर पर बाहर से देखे जाते हैं; अंदर जाना सार्वजनिक प्रवेश नियमों और पहले से बुकिंग पर निर्भर करता है।",
+      "पानी, टोपी और आरामदायक जूते रखें, और फ़ोटो पहचान पत्र साथ रखें। गुरुद्वारे, मंदिर और जामा मस्जिद में शालीन कपड़े पहनें, और बंगला साहिब में सिर ढकें।",
+    ],
+  },
+  {
+    slug: "family-holiday-packing-checklist",
+    title: "Family Holiday Packing Checklist",
+    titleHi: "फ़ैमिली हॉलिडे पैकिंग चेकलिस्ट",
+    excerpt: "A simple list for family trips to the hills and pilgrimages, with extras for children and elders.",
+    excerptHi: "पहाड़ों और तीर्थ यात्राओं पर परिवार के साथ जाने के लिए आसान सूची, बच्चों और बुज़ुर्गों के लिए अतिरिक्त चीज़ों के साथ।",
+    image: img(IMAGES.mountainDrive, 900),
+    date: "2026-12-18",
+    readMin: 3,
+    category: "Packing Guides",
+    related: ["haridwar", "nainital", "mussoorie"],
+    body: [
+      "Documents: a government photo ID for every adult (hotels ask for it at check-in), printed or phone copies of bookings, and emergency contact numbers written on paper too.",
+      "Clothes: layers rather than one heavy jacket — the hills can be cool even in summer evenings. Add a light rain jacket from June to September, and gloves, caps and thermals in winter.",
+      "Footwear: comfortable walking shoes, plus slip-on sandals for temples where you remove footwear.",
+      "Health: everyone's regular medicines for the whole trip plus a few extra days, motion-sickness tablets for hill roads, a basic first-aid kit, sunscreen and a refillable water bottle.",
+      "For children: snacks for the road, a change of clothes in the day bag, and something to keep them busy on long drives. For elders: a small cushion for long journeys, a walking stick if they use one, and a list of their medicines and doctor's number.",
+      "Keep one small day bag per person, and pack valuables and medicines in hand luggage, not in the vehicle's roof carrier.",
+    ],
+    bodyHi: [
+      "दस्तावेज़: हर वयस्क का सरकारी फ़ोटो पहचान पत्र (होटल चेक-इन पर माँगते हैं), बुकिंग की प्रिंट या फ़ोन कॉपी, और आपातकालीन नंबर काग़ज़ पर भी लिखे हुए।",
+      "कपड़े: एक भारी जैकेट के बजाय परतों में कपड़े — पहाड़ों में गर्मियों की शाम भी ठंडी हो सकती है। जून से सितंबर में हल्की रेन जैकेट, और सर्दियों में दस्ताने, टोपी और थर्मल रखें।",
+      "जूते: चलने के लिए आरामदायक जूते, और मंदिरों के लिए आसानी से उतरने वाली चप्पल।",
+      "स्वास्थ्य: सबकी नियमित दवाइयाँ पूरी यात्रा और कुछ अतिरिक्त दिनों के लिए, पहाड़ी रास्तों के लिए उल्टी की दवा, फ़र्स्ट-एड किट, सनस्क्रीन और पानी की बोतल।",
+      "बच्चों के लिए: रास्ते का नाश्ता, डे-बैग में एक जोड़ी कपड़े, और लंबे सफ़र में व्यस्त रखने के लिए कुछ। बुज़ुर्गों के लिए: लंबे सफ़र के लिए छोटा कुशन, छड़ी (अगर इस्तेमाल करते हों), और उनकी दवाइयों व डॉक्टर के नंबर की सूची।",
+      "हर व्यक्ति के लिए एक छोटा डे-बैग रखें, और कीमती सामान व दवाइयाँ हैंड लगेज में रखें, गाड़ी की छत वाले सामान में नहीं।",
+    ],
+  },
 ];
+
+/** Newest first. `date` is the date the article was last checked and updated. */
+export const BLOGS: BlogPost[] = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));

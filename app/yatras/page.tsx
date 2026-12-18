@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import { L } from "@/components/Providers";
 import { DestinationGrid, TripGrid } from "@/components/Grids";
@@ -6,11 +7,11 @@ import { PlanBand, SectionHead } from "@/components/Sections";
 import { FlowerIcon, FootprintsIcon, HeartHandshakeIcon, LandmarkIcon, MountainIcon, SunIcon } from "@/components/Icons";
 import { IMAGES, img } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/yatras",
   title: "ROAMRAHI Yatras – Safar Aastha Ka | Khatu Shyam, Kainchi Dham, Haridwar, Ayodhya",
   description: "Religious journeys and pilgrimages from Baghpat: Khatu Shyam Ji, Salasar Balaji, Kainchi Dham, Jageshwar, Haridwar, Rishikesh, Mathura–Vrindavan and Ayodhya Dham.",
-  alternates: { canonical: "/yatras" },
-};
+});
 
 const THEMES = [
   { Icon: LandmarkIcon, en: "Temples & heritage", hi: "मंदिर और विरासत" },

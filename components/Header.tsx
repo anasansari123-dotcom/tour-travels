@@ -10,7 +10,9 @@ import { MenuIcon, XIcon, PhoneIcon, PinIcon } from "./Icons";
 import { site, WA_MESSAGES } from "@/lib/site";
 import type { DictKey } from "@/lib/i18n";
 
-/** Main navigation, in the order given in the brief (Part 2). */
+const PICKUP_HI: Record<string, string> = { Delhi: "दिल्ली", Baghpat: "बागपत", Baraut: "बड़ौत", Meerut: "मेरठ" };
+
+/** Main navigation, in the order given in the brief (P0-A). */
 export const NAV: { href: string; k: DictKey }[] = [
   { href: "/", k: "home" },
   { href: "/yatras", k: "yatras" },
@@ -82,6 +84,9 @@ export default function Header() {
   );
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
+  // The admin dashboard has its own menu.
+  if (pathname.startsWith("/admin")) return null;
+
   return (
     <header
       className={`header ${collapsed ? "header-hidden" : ""}`}
@@ -90,13 +95,16 @@ export default function Header() {
       <div className="header-top" ref={topRef}>
       <div className="topbar">
         <div className="container topbar-inner">
-          <span><PinIcon size={14} /> {pick("Departures from Dhikoli · Baghpat · Baraut · Khekra", "ढिकौली · बागपत · बड़ौत · खेकड़ा से रवानगी")}</span>
-          <span className="topbar-right">
-            <span className="topbar-addr"><PinIcon size={14} /> {settings.address}</span>
-            <a href={tel} className="topbar-phone">
-              <PhoneIcon size={14} /> {settings.phone}
-            </a>
-          </span>
+          <p className="topbar-dep">
+            <PinIcon size={14} />
+            <span className="topbar-dep-label">{pick("Departures from", "रवानगी:")}</span>
+            <span className="topbar-dep-list">
+              {site.pickupPoints.map((p, i) => (
+                <span key={p}>{i > 0 && <span className="sep" aria-hidden="true">|</span>}{pick(p, PICKUP_HI[p])}</span>
+              ))}
+            </span>
+          </p>
+          <a href={tel} className="topbar-phone"><PhoneIcon size={14} /> {settings.phone}</a>
           {langToggle("lang-topbar")}
         </div>
       </div>

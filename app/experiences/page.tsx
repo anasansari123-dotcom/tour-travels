@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import SmartImage from "@/components/SmartImage";
@@ -9,11 +10,11 @@ import { CalendarCheckIcon, CompassIcon, HouseIcon, MountainIcon, TentIcon, User
 import { EXPERIENCE_CATEGORIES } from "@/lib/content";
 import { IMAGES, img } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/experiences",
   title: "ROAMRAHI Experiences – Safar Zindagi Ka | Manali, Jaipur, Nainital, Rishikesh",
   description: "Holidays, weekend getaways, family trips, adventures and group departures: Rajasthan, Himachal, Uttarakhand and Delhi.",
-  alternates: { canonical: "/experiences" },
-};
+});
 
 const CAT_ICONS = [CompassIcon, CalendarCheckIcon, HouseIcon, TentIcon, UsersIcon, MountainIcon];
 const CAT_LINKS = ["#destinations", "/upcoming-trips?duration=1-2", "/upcoming-trips?type=family", "/activities", "/upcoming-trips?type=group", "/travel-circle"];

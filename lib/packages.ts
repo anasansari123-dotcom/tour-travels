@@ -3,9 +3,9 @@ import type { TourPackage } from "./types";
 
 /*
  * Starter trips built from the brief's suggested destinations and durations.
- * IMPORTANT: they have NO dates, prices, seats, hotels or pickup points on purpose.
- * The brief says to publish those only after the arrangements are confirmed.
- * Add them in /admin → Trips when each departure is confirmed.
+ * IMPORTANT: they have NO dates, prices, seats, hotels or pickup points on purpose, so they
+ * show as "Planned Trips – Coming Soon" (or "Custom & Private"). A trip shows "Booking Open" only
+ * when the owner fills in dates, price, transport and accommodation in /admin → Trips.
  */
 
 const base = {
@@ -14,13 +14,13 @@ const base = {
   departures: [] as string[],
   pickup: [] as string[],
   labels: [] as string[],
-  status: "enquiry-open" as const,
+  status: "planned" as TourPackage["status"],
   featured: true,
   published: true,
 };
 
 const CIRCLE_SAFETY =
-  "Basic participant registration and ID check as per the trip policy, a designated trip coordinator, clear group conduct and anti-harassment rules, and a simple way to report any concern to the coordinator or to ROAMRAHI directly.";
+  "A ROAMRAHI trip coordinator travels with the group. Clear group conduct and anti-harassment rules apply, and any concern can be reported to the coordinator or to ROAMRAHI directly on +91 92865 90380.";
 const CIRCLE_ROOMS =
   "Room-sharing is arranged by gender unless you are travelling with your own friends or family. The exact sharing (2, 3 or 4 per room) is confirmed with each departure.";
 
@@ -255,6 +255,7 @@ export const DEFAULT_PACKAGES: TourPackage[] = [
       { title: "Return", desc: "Return journey." },
     ],
     tripType: "private", soloOpen: false, labels: ["Couples Welcome", "Family Friendly"],
+    status: "custom",
     featured: false,
   },
 ];

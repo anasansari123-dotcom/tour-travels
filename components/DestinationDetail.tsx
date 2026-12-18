@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import SmartImage from "./SmartImage";
 import EnquiryForm from "./EnquiryForm";
 import WaLink from "./Wa";
@@ -9,15 +11,20 @@ import { useLang, useStore } from "./Providers";
 import { BedIcon, BusIcon, CalendarIcon, CheckCircleIcon, ClockIcon, InfoIcon, LandmarkIcon, MountainIcon, PinIcon, XCircleIcon } from "./Icons";
 import { VERTICALS, WA_MESSAGES } from "@/lib/site";
 import { visibleTrips } from "@/lib/trips";
+import { destinationHref } from "@/lib/destinations";
 
 /** Destination detail page (brief Part 9). */
 export default function DestinationDetail({ slug }: { slug: string }) {
   const { destinations, packages, ready } = useStore();
   const { t, pick } = useLang();
   const d = destinations.get(slug);
+  const router = useRouter();
+  // An old link of a destination whose link was changed in admin: forward to the current page.
+  const moved = d ? undefined : destinations.items.find((x) => x.previousSlugs?.includes(slug));
+  useEffect(() => { if (moved) router.replace(destinationHref(moved)); }, [moved, router]);
 
   if (!d || !d.published) {
-    if (!ready) return <div className="section container">…</div>;
+    if (!ready || moved) return <div className="section container">…</div>;
     return (
       <section className="section container center narrow">
         <h1>{pick("Destination not found", "गंतव्य नहीं मिला")}</h1>

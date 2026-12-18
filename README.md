@@ -8,7 +8,7 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build && npm run start
 ```
-Copy `.env.example` to `.env.local` and fill in the WhatsApp number, business email, GA ID and form endpoint.
+Copy `.env.example` to `.env.local` and fill in `MONGODB_URI`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` and (optionally) the Gmail SMTP details.
 
 ## Pages
 | Page | Route |
@@ -17,42 +17,45 @@ Copy `.env.example` to `.env.local` and fill in the WhatsApp number, business em
 | ROAMRAHI Yatras – Safar Aastha Ka | `/yatras` |
 | ROAMRAHI Experiences – Safar Zindagi Ka | `/experiences` |
 | ROAMRAHI Travel Circle (solo joiners, safety, enquiry form) | `/travel-circle` |
-| Upcoming Trips (month-wise, all filters) | `/upcoming-trips` |
+| Upcoming Trips (Confirmed / Planned / Custom sections) | `/upcoming-trips` |
 | Activities | `/activities` |
 | Customise Your Trip | `/customise-your-trip` |
-| Delhi – The Capital Experience | `/delhi` |
+| Delhi Tours (6 packages) | `/delhi` |
 | Destination detail (27 destinations) | `/destinations/[slug]` |
 | Trip / package detail | `/trips/[slug]` |
 | Travel Journal | `/travel-journal`, `/travel-journal/[slug]` |
 | Search | `/search?q=` |
 | About, Contact, FAQs | `/about`, `/contact`, `/faq` |
 | Policies | `/privacy-policy`, `/terms-and-conditions`, `/cancellation-refund-policy` |
-| Admin | `/admin` (PIN from `NEXT_PUBLIC_ADMIN_PIN`) |
+| Admin | `/admin` (password from `ADMIN_PASSWORD`) |
 
 Old URLs (`/packages`, `/blog`, `/*-tours`) redirect to the new pages.
 
 ## Honest-content rules from the brief
-- Starter trips have **no dates, prices, seats, hotels or pickup points**: they show "Dates announced soon" and "Price on request". Add these in `/admin → Trips` only once each departure is confirmed.
+- **Upcoming Trips has three sections:** Confirmed Departures – Booking Open, Planned Trips – Coming Soon, Custom & Private Trips.
+  A trip appears as *Booking Open* only when its status is "Booking Open" **and** it has a future date, price, transport and accommodation (`isConfirmed` in `lib/trips.ts`). Otherwise it is shown as *Coming Soon*, with a "Register Your Interest" button. No seats, prices or pickup "to be confirmed" text is shown on unconfirmed trips.
 - No ratings, stats or testimonials. "Traveller Stories" shows only reviews added in `/admin → Reviews`.
-- "Open for Solo Joiners" shows only when the trip is marked so in admin. Use "Women-Only" only when actually organised.
-- Barnawa is **unpublished** until its site name and history are confirmed (brief Part 4).
-- Destination and activity photos are Unsplash placeholders. Replace them with ROAMRAHI's own photos in `/admin → Destinations`.
-- Policies and FAQ answers are drafts: check them against the real policies before launch.
+- Destination and activity photos are Unsplash placeholders. Replace them with ROAMRAHI's own photos in `/admin → Destinations / Trips`.
+- Policies, FAQ answers and the Travel Circle "how it works" text are drafts written from the brief. Have them checked by a qualified professional before launch.
 
 ## Where to edit things
-- Brand, verticals, pickup points, WhatsApp messages: `lib/site.ts`
-- Destinations: `lib/destinations.ts` · Starter trips: `lib/packages.ts` · Activities, Delhi, FAQs, Travel Circle text: `lib/content.ts` · Blogs: `lib/blogs.ts`
-- English/Hindi UI strings: `lib/i18n.ts` · Styles and brand colours: `app/globals.css`
-- Logo: `public/logo.jpeg` (the approved logo, unchanged)
+- **Admin panel (`/admin`)**: enquiries inbox, trips/packages (dates, prices, status, publish/unpublish, itineraries, photos), destinations, genuine reviews, contact & social links.
+- In code: brand and pickup points `lib/site.ts` · starter destinations `lib/destinations.ts` · starter trips `lib/packages.ts` · activities, Delhi Tours, FAQs, Travel Circle text `lib/content.ts` · journal articles `lib/blogs.ts` · English/Hindi UI strings `lib/i18n.ts` · styles `app/globals.css`.
+- Logo: `public/logo.jpeg` (the approved logo, unchanged).
 
-## Admin: important
-`/admin` manages trips (dates, prices, seats, status, solo/group labels, Travel Circle details), destinations, genuine reviews and settings (WhatsApp number, phone, email, social links).
-This build is front-end only, so it saves to the **browser's localStorage** and the PIN is checked in the browser. Other visitors will not see the changes.
-For production, connect `components/Providers.tsx` (the `persist`/`save` functions) to a database or headless CMS with server-side login.
-Not yet in admin (they need the backend): enquiry inbox, blog editor, homepage banner manager, Hindi/English text editor.
+## Backend (MongoDB)
+- Content and enquiries are stored in MongoDB (`MONGODB_URI`, database `MONGODB_DB`, default `roamrahi`).
+  Collections: `packages`, `destinations`, `reviews`, `settings`, `enquiries`, `meta`.
+- On first use, each content collection is seeded once from the starter content in `lib/*.ts`. After that, the admin panel is the source of truth.
+- If the database is unreachable, visitors still see the starter content; forms show an error and offer WhatsApp instead.
+- API: `GET /api/content` (public), `POST /api/enquiries` (forms), `/api/admin/*` (requires admin login).
+- Admin login: `ADMIN_PASSWORD` checked on the server, then a signed http-only cookie for 12 hours (`ADMIN_SESSION_SECRET`). 5 wrong attempts lock that IP for 15 minutes.
+- Backups: Atlas has its own backups (depending on the plan), and `/admin → Download content backup` saves a JSON copy. Enquiries can be downloaded as CSV.
 
 ## Enquiries
-- WhatsApp: floating button and buttons on every card, with the trip or destination name pre-filled.
-- Forms: contact, Customise Your Trip, Travel Circle, and per-trip. Set `NEXT_PUBLIC_FORM_ENDPOINT` (for example Web3Forms) to email each enquiry. Without it, the form opens the visitor's mail app. A hidden honeypot field filters simple spam bots. After submitting, a WhatsApp button sends the same details.
+- Every package, destination, Delhi tour and activity has its own WhatsApp button with the name filled in:
+  *"Hello ROAMRAHI, I am interested in [Package Name]. Please share the available dates, itinerary, package price, inclusions and booking details."*
+- Forms (Contact, Customise Your Trip, Travel Circle, per-trip) save to MongoDB, email ROAMRAHI if `SMTP_USER`/`SMTP_PASS` are set, show a confirmation, and offer a WhatsApp message containing the values actually entered.
+- Spam/duplicate protection: hidden honeypot field, minimum fill time, one ID per form fill (double clicks are stored once), same details within 10 minutes stored once, max 6 enquiries per visitor per 10 minutes.
 
 > Note: because the folder name contains `&`, the npm scripts call Next directly with `node node_modules/next/...`.

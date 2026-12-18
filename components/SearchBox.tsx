@@ -49,7 +49,7 @@ export default function SearchBox() {
         </div>
       )}
       <div className="chips search-chips">
-        {SEARCH_SUGGESTIONS.slice(0, 9).map((s) => (
+        {SEARCH_SUGGESTIONS.slice(0, 10).map((s) => (
           <button type="button" key={s} className="chip chip-sm" onClick={() => router.push(`/search?q=${encodeURIComponent(s)}`)}>{s}</button>
         ))}
       </div>

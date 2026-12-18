@@ -19,8 +19,17 @@ const dict = {
   viewDestination: { en: "View Destination", hi: "गंतव्य देखें" },
   viewAll: { en: "View all", hi: "सभी देखें" },
   perPerson: { en: "per person", hi: "प्रति व्यक्ति" },
-  priceOnRequest: { en: "Price on request", hi: "कीमत पूछें" },
-  datesSoon: { en: "Dates announced soon", hi: "तारीख़ जल्द घोषित होगी" },
+  priceOnRequest: { en: "Price on enquiry", hi: "कीमत पूछताछ पर" },
+  startingFrom: { en: "Starting from", hi: "शुरुआती कीमत" },
+  approxPrice: { en: "approx. · final price on confirmation", hi: "अनुमानित · अंतिम कीमत यात्रा तय होने पर" },
+  datesOnlySoon: { en: "Dates will be announced soon.", hi: "तारीख़ जल्द घोषित होंगी।" },
+  datesSoon: { en: "Dates and prices will be announced soon.", hi: "तारीख़ और कीमत जल्द घोषित होंगी।" },
+  registerInterest: { en: "Register Your Interest", hi: "अपनी रुचि दर्ज करें" },
+  planYourTrip: { en: "Plan Your Trip", hi: "अपनी यात्रा प्लान करें" },
+  viewDetails: { en: "View Details", hi: "विवरण देखें" },
+  confirmedTrips: { en: "Confirmed Departures – Booking Open", hi: "तय यात्राएँ – बुकिंग खुली" },
+  plannedTrips: { en: "Planned Trips – Coming Soon", hi: "योजनाबद्ध यात्राएँ – जल्द आ रही हैं" },
+  customTrips: { en: "Custom & Private Trips", hi: "कस्टम और प्राइवेट यात्राएँ" },
   nextDeparture: { en: "Next departure", hi: "अगली रवानगी" },
   pickup: { en: "Pickup", hi: "पिकअप" },
   pickupTbc: { en: "To be confirmed", hi: "पुष्टि होना बाकी" },
@@ -67,10 +76,9 @@ export function formatINR(n: number) {
 }
 
 export const STATUS_LABEL: Record<string, { en: string; hi: string }> = {
-  upcoming: { en: "Upcoming", hi: "आगामी" },
-  "enquiry-open": { en: "Enquiry Open", hi: "पूछताछ खुली" },
   "booking-open": { en: "Booking Open", hi: "बुकिंग खुली" },
-  "filling-fast": { en: "Filling Fast", hi: "सीटें तेज़ी से भर रहीं" },
+  planned: { en: "Coming Soon", hi: "जल्द आ रहा है" },
+  custom: { en: "Custom & Private", hi: "कस्टम और प्राइवेट" },
   "fully-booked": { en: "Fully Booked", hi: "सभी सीटें भरीं" },
   completed: { en: "Trip Completed", hi: "यात्रा पूर्ण" },
 };

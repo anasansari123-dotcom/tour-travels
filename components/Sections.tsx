@@ -4,12 +4,14 @@ import Link from "next/link";
 import SmartImage from "./SmartImage";
 import WaLink from "./Wa";
 import BlogCard from "./BlogCard";
+import { FromPrice } from "./FromPrice";
 import { L, useLang, useStore } from "./Providers";
 import {
   ACTIVITY_ICONS, ArrowRightIcon, BackpackIcon, CalendarCheckIcon, CameraIcon, CheckCircleIcon, HandshakeIcon,
   HeadphonesIcon, ShieldCheckIcon, StarIcon, UserPlusIcon, UsersIcon,
 } from "./Icons";
-import { ACTIVITIES, CIRCLE_FEATURES, WHY_CHOOSE } from "@/lib/content";
+import { ACTIVITIES, CIRCLE_FEATURES, DELHI_TOURS, WHY_CHOOSE } from "@/lib/content";
+import { packageWaMessage } from "@/lib/trips";
 import { BLOGS } from "@/lib/blogs";
 import { IMAGES, img, VERTICALS, WA_MESSAGES } from "@/lib/site";
 import { formatDate } from "@/lib/i18n";
@@ -26,6 +28,17 @@ export function SectionHead({
       </div>
       {href && <Link href={href} className="link-arrow"><L en={linkEn ?? "View all"} hi={linkHi ?? "सभी देखें"} /> →</Link>}
     </div>
+  );
+}
+
+/* Section 4 – Upcoming trips heading; title and text are editable in /admin → Contact & homepage. */
+export function TripsSectionHead() {
+  const { settings } = useStore();
+  return (
+    <SectionHead eyebrow="Upcoming & Planned Trips" eyebrowHi="आगामी और योजनाबद्ध यात्राएँ"
+      title={settings.tripsTitle} titleHi={settings.tripsTitleHi}
+      text={settings.tripsText} textHi={settings.tripsTextHi}
+      href="/upcoming-trips" linkEn="All trips & filters" linkHi="सभी यात्राएँ और फ़िल्टर" />
   );
 }
 
@@ -100,6 +113,33 @@ export function ActivitiesStrip({ limit }: { limit?: number }) {
           </Link>
         );
       })}
+    </div>
+  );
+}
+
+/* Delhi Tours entry point on the homepage */
+export function DelhiToursStrip() {
+  const { pick } = useLang();
+  const { settings } = useStore();
+  return (
+    <div className="delhi-strip">
+      <Link href="/delhi" className="delhi-feature">
+        <SmartImage src={img(IMAGES.indiaGateDay, 1200)} alt="India Gate, New Delhi" sizes="(max-width: 900px) 100vw, 40vw" />
+        <div className="delhi-feature-body">
+          <span className="eyebrow eyebrow-light">ROAMRAHI EXPERIENCES</span>
+          <h3>{pick("Delhi Tours", "दिल्ली टूर")}</h3>
+          <p>{pick("Red Fort, Qutub Minar, India Gate, Akshardham, Chandni Chowk and more.", "लाल क़िला, क़ुतुब मीनार, इंडिया गेट, अक्षरधाम, चाँदनी चौक और भी बहुत कुछ।")}</p>
+          <span className="btn btn-gold btn-sm">{pick("Explore Delhi Tours", "दिल्ली टूर देखें")} <ArrowRightIcon size={16} /></span>
+        </div>
+      </Link>
+      <ul className="delhi-list">
+        {DELHI_TOURS.map((tour) => (
+          <li key={tour.slug}>
+            <Link href={`/delhi#${tour.slug}`}><strong>{pick(tour.name, tour.nameHi)}</strong><small>{tour.duration}</small>{settings.delhiPrices[tour.slug] ? <FromPrice amount={settings.delhiPrices[tour.slug]} compact /> : null}</Link>
+            <WaLink message={packageWaMessage(tour.name)} className="btn btn-wa btn-sm" label={`WhatsApp: ${tour.name}`}><span className="sr-only">WhatsApp</span></WaLink>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

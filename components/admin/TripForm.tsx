@@ -2,15 +2,17 @@
 
 import { useState } from "react";
 import type { TourPackage, TripCategory, TripStatus, TripType } from "@/lib/types";
-import { CATEGORY_LABEL, STATUS_LABEL, TRIP_TYPE_LABEL } from "@/lib/i18n";
+import { TRIP_TYPE_LABEL } from "@/lib/i18n";
+import { allCategories } from "@/lib/categories";
+import { missingForBooking } from "@/lib/trips";
 import { site } from "@/lib/site";
 import { useStore } from "../Providers";
-import { ImageField, lines, slugify } from "./shared";
+import { ImageField, LinkField, lines, nextPreviousSlugs, slugify, uniqueSlug } from "./shared";
 
 export const EMPTY_TRIP: TourPackage = {
   slug: "", title: "", titleHi: "", category: "experiences", destination: "", location: "", days: 2, nights: 1,
   image: "", summary: "", summaryHi: "", highlights: [], itinerary: [], inclusions: [], exclusions: [],
-  departures: [], pickup: [], status: "enquiry-open", tripType: "group", soloOpen: false, labels: [],
+  departures: [], pickup: [], status: "planned", tripType: "group", soloOpen: false, labels: [],
   featured: true, published: false,
 };
 
@@ -18,12 +20,13 @@ const LABEL_OPTIONS = ["Couples Welcome", "Family Friendly", "Women-Only", "Seni
 
 export default function TripForm({
   initial, takenSlugs, onSave, onCancel,
-}: { initial: TourPackage; takenSlugs: string[]; onSave: (p: TourPackage) => void; onCancel: () => void }) {
-  const { destinations } = useStore();
+}: { initial: TourPackage; takenSlugs: string[]; onSave: (p: TourPackage) => Promise<void>; onCancel: () => void }) {
+  const { destinations, settings } = useStore();
   const isNew = !initial.slug;
   const [f, setF] = useState({
     ...initial,
     price: initial.price ?? ("" as number | ""),
+    startingPrice: initial.startingPrice ?? ("" as number | ""),
     seats: initial.seats ?? ("" as number | ""),
     capacity: initial.capacity ?? ("" as number | ""),
     highlightsText: initial.highlights.join("\n"),
@@ -33,6 +36,7 @@ export default function TripForm({
     departuresText: initial.departures.join("\n"),
   });
   const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
 
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((prev) => ({ ...prev, [k]: v }));
   const input = (k: keyof typeof f) => ({
@@ -43,18 +47,19 @@ export default function TripForm({
     set(k, f[k].includes(v) ? f[k].filter((x) => x !== v) : [...f[k], v]);
   const num = (v: number | string | "") => (v === "" || v == null ? undefined : Number(v));
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const slug = slugify(f.slug || f.title);
     if (!f.title.trim()) return setError("Title is required.");
-    if (!slug) return setError("Please enter a URL slug using English letters.");
-    if (slug !== initial.slug && takenSlugs.includes(slug)) return setError(`Another trip already uses the URL "/trips/${slug}".`);
+    // New trip: link made from the title. Existing trip: keep its link unless the owner changed it.
+    const slug = isNew ? uniqueSlug(f.title, takenSlugs, "trip") : slugify(f.slug) || initial.slug;
+    if (!isNew && slug !== initial.slug && takenSlugs.includes(slug)) return setError(`The link "/trips/${slug}" is already used by another trip. Please choose a different one.`);
     if (!f.image) return setError("Please add an image URL or upload a photo.");
     const departures = lines(f.departuresText);
     const bad = departures.find((d) => !/^\d{4}-\d{2}-\d{2}$/.test(d));
     if (bad) return setError(`Departure date "${bad}" must be in the format YYYY-MM-DD, one per line.`);
-    onSave({
+    const pkg: TourPackage = {
       slug,
+      previousSlugs: isNew ? undefined : nextPreviousSlugs(initial.previousSlugs, initial.slug, slug),
       title: f.title.trim(),
       titleHi: f.titleHi?.trim() || undefined,
       category: f.category as TripCategory,
@@ -63,6 +68,7 @@ export default function TripForm({
       days: Number(f.days) || 1,
       nights: Number(f.nights) || 0,
       price: num(f.price),
+      startingPrice: num(f.startingPrice),
       image: f.image,
       summary: f.summary.trim(),
       summaryHi: f.summaryHi?.trim() || undefined,
@@ -92,8 +98,16 @@ export default function TripForm({
       safety: f.safety?.trim() || undefined,
       featured: f.featured,
       published: f.published,
-    });
+    };
+    setSaving(true);
+    setError("");
+    try { await onSave(pkg); }
+    catch (err) { setError(err instanceof Error ? err.message : "Could not save"); }
+    finally { setSaving(false); }
   }
+
+  const draft = { ...initial, status: f.status as TripStatus, price: num(f.price), transport: f.transport, stay: f.stay, departures: lines(f.departuresText) };
+  const missing = f.status === "booking-open" || f.status === "fully-booked" ? missingForBooking(draft) : [];
 
   const circle = f.category === "travel-circle";
 
@@ -104,12 +118,15 @@ export default function TripForm({
         <div className="admin-form">
           <h3 className="full form-section">Basics</h3>
           <label className="full"><span>Trip title (English) *</span>
-            <input className="input" {...input("title")} onBlur={() => isNew && !f.slug && set("slug", slugify(f.title))} required />
+            <input className="input" {...input("title")} required />
           </label>
           <label><span>Title in Hindi <span className="hint">(optional)</span></span><input className="input" {...input("titleHi")} /></label>
-          <label><span>URL slug <span className="hint">/trips/…</span></span><input className="input" {...input("slug")} placeholder="auto from title" /></label>
           <label><span>Category *</span>
-            <select className="input" {...input("category")}>{Object.entries(CATEGORY_LABEL).map(([k, l]) => <option key={k} value={k}>{l.en}</option>)}</select>
+            <select className="input" {...input("category")}>
+              {allCategories(settings.categories).map((c) => <option key={c.slug} value={c.slug}>{c.en}</option>)}
+              {!allCategories(settings.categories).some((c) => c.slug === f.category) && <option value={f.category}>{f.category} (deleted category)</option>}
+            </select>
+            <small className="hint">New category? Add it in the <strong>Categories</strong> menu first.</small>
           </label>
           <label><span>Destination page</span>
             <select className="input" {...input("destination")}>
@@ -125,7 +142,8 @@ export default function TripForm({
           <label className="full"><span>Short description (Hindi) <span className="hint">(optional)</span></span><textarea className="input" rows={3} {...input("summaryHi")} /></label>
 
           <h3 className="full form-section">Departure, price &amp; seats <span className="hint">— fill only once confirmed</span></h3>
-          <label><span>Price per person (₹)</span><input className="input" type="number" min={0} {...input("price")} placeholder="empty = Price on request" /></label>
+          <label><span>Final price per person (₹) <span className="hint">needed for Booking Open</span></span><input className="input" type="number" min={0} {...input("price")} placeholder="empty = not confirmed yet" /></label>
+          <label><span>Starting from price (₹) <span className="hint">approx., shown on Coming Soon trips</span></span><input className="input" type="number" min={0} {...input("startingPrice")} placeholder="e.g. 4999" /></label>
           <label><span>Available seats <span className="hint">only if you keep it updated</span></span><input className="input" type="number" min={0} {...input("seats")} /></label>
           <label className="full"><span>Confirmed departure dates <span className="hint">— one per line, YYYY-MM-DD</span></span>
             <textarea className="input" rows={3} {...input("departuresText")} placeholder={"2027-01-10\n2027-01-24"} />
@@ -135,8 +153,14 @@ export default function TripForm({
               {site.pickupPoints.map((p) => <label key={p}><input type="checkbox" checked={f.pickup.includes(p)} onChange={() => toggleIn("pickup", p)} /> {p}</label>)}
             </div>
           </div>
-          <label><span>Trip status</span>
-            <select className="input" {...input("status")}>{Object.entries(STATUS_LABEL).map(([k, l]) => <option key={k} value={k}>{l.en}</option>)}</select>
+          <label><span>Booking status</span>
+            <select className="input" {...input("status")}>
+              <option value="planned">Planned Trip – Coming Soon</option>
+              <option value="booking-open">Confirmed Departure – Booking Open</option>
+              <option value="custom">Custom &amp; Private Trip</option>
+              <option value="fully-booked">Fully Booked</option>
+              <option value="completed">Completed (hidden from site)</option>
+            </select>
           </label>
           <label><span>Trip type</span>
             <select className="input" {...input("tripType")}>{Object.entries(TRIP_TYPE_LABEL).map(([k, l]) => <option key={k} value={k}>{l.en}</option>)}</select>
@@ -148,6 +172,10 @@ export default function TripForm({
             </div>
           </div>
 
+          {missing.length > 0 && (
+            <p className="full admin-note warn">This trip will show as <strong>Planned – Coming Soon</strong> until you add {missing.join(", ")}. Transport and accommodation are in the next section.</p>
+          )}
+
           <h3 className="full form-section">Itinerary &amp; inclusions</h3>
           <label className="full"><span>Highlights <span className="hint">— one per line</span></span><textarea className="input" rows={4} {...input("highlightsText")} /></label>
           <label className="full"><span>Day-wise itinerary <span className="hint">— one day per line: Title | Description</span></span>
@@ -155,8 +183,8 @@ export default function TripForm({
           </label>
           <label><span>Inclusions <span className="hint">— one per line</span></span><textarea className="input" rows={5} {...input("inclusionsText")} /></label>
           <label><span>Exclusions <span className="hint">— one per line</span></span><textarea className="input" rows={5} {...input("exclusionsText")} /></label>
-          <label><span>Stay &amp; accommodation</span><input className="input" {...input("stay")} /></label>
-          <label><span>Transportation</span><input className="input" {...input("transport")} /></label>
+          <label><span>Stay &amp; accommodation <span className="hint">needed for Booking Open</span></span><input className="input" {...input("stay")} placeholder="e.g. 3-star hotel, 2–3 sharing" /></label>
+          <label><span>Transportation <span className="hint">needed for Booking Open</span></span><input className="input" {...input("transport")} placeholder="e.g. AC tempo traveller from Delhi" /></label>
           <label><span>Meals</span><input className="input" {...input("meals")} /></label>
           <label><span>Cancellation terms <span className="hint">empty = general policy</span></span><input className="input" {...input("cancellation")} /></label>
           <label className="full"><span>Important notes</span><textarea className="input" rows={2} {...input("notes")} /></label>
@@ -172,6 +200,8 @@ export default function TripForm({
             </>
           )}
 
+          <LinkField base="/trips/" isNew={isNew} title={f.title} value={f.slug} onChange={(v) => set("slug", v)} fallback="trip" />
+
           <div className="checks full">
             <label><input type="checkbox" checked={f.published} onChange={(e) => set("published", e.target.checked)} /> <strong>Published</strong> (visible on the website)</label>
             <label><input type="checkbox" checked={f.featured} onChange={(e) => set("featured", e.target.checked)} /> Show on homepage</label>
@@ -179,7 +209,7 @@ export default function TripForm({
         </div>
         {error && <p className="form-error" role="alert">{error}</p>}
         <div className="form-actions">
-          <button type="submit" className="btn btn-primary">{isNew ? "Add trip" : "Save changes"}</button>
+          <button type="submit" className="btn btn-primary" disabled={saving}>{saving ? "Saving…" : isNew ? "Add trip" : "Save changes"}</button>
           <button type="button" className="btn btn-outline" onClick={onCancel}>Cancel</button>
         </div>
       </form>

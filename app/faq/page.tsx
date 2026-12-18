@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import WaLink from "@/components/Wa";
 import { L } from "@/components/Providers";
 import { FAQS } from "@/lib/content";
 import { WA_MESSAGES } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/faq",
   title: "FAQs – Booking, Departures, Travel Circle, Yatras",
   description: "Answers about ROAMRAHI departure points, group trips, religious yatras, solo travellers, room-sharing, inclusions, booking, cancellation and safety.",
-  alternates: { canonical: "/faq" },
-};
+});
 
 const faqJsonLd = {
   "@context": "https://schema.org",

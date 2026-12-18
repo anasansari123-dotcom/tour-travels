@@ -29,7 +29,7 @@ function faqs(name: string, extra: Faq[] = []): Faq[] {
     ...extra,
     {
       q: `Where does the ${name} trip start from?`,
-      a: "Pickup points are confirmed for each departure (for example Dhikoli, Baghpat, Baraut, Khekra or Delhi). They are listed on the trip once confirmed. Ask us on WhatsApp for the current plan.",
+      a: "Trips are planned to depart from Delhi, Baghpat, Baraut and Meerut, subject to the package. The exact pickup points are listed on each confirmed departure. Ask us on WhatsApp for the current plan.",
     },
     {
       q: "Can you plan a private or family trip here?",
@@ -118,7 +118,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     image: img(IMAGES.sunsetRange),
   }),
   yatra({
-    slug: "jageshwar-temple", name: "Jageshwar Temple", nameHi: "जागेश्वर धाम", ...UK,
+    slug: "jageshwar-temple", name: "Jageshwar Dham", nameHi: "जागेश्वर धाम", ...UK,
     oneLine: "Explore the ancient cluster of Shiva temples surrounded by beautiful deodar forests.",
     oneLineHi: "देवदार के जंगलों से घिरे शिव मंदिरों के प्राचीन समूह के दर्शन करें।",
     about: "Jageshwar, about 35 km from Almora, is a group of more than a hundred old stone temples dedicated to Lord Shiva, set in a valley of deodar trees.",
@@ -166,17 +166,17 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     image: img(IMAGES.ghats),
   }),
   yatra({
-    slug: "barnawa", name: "Barnawa – Luv-Kush Janam Bhoomi", nameHi: "बरनावा – लव-कुश जन्मभूमि", ...BAGHPAT,
-    oneLine: "Explore the local heritage and traditional stories associated with the Luv-Kush Janam Bhoomi.",
-    oneLineHi: "लव-कुश जन्मभूमि से जुड़ी स्थानीय विरासत और पारंपरिक कथाओं को जानें।",
-    about: "Barnawa in Baghpat district is a site of local heritage and traditional stories.",
-    attractions: ["Local heritage sites"],
+    slug: "barnawa", name: "Barnawa – Lakshagriha", nameHi: "बरनावा – लाक्षागृह", ...BAGHPAT,
+    oneLine: "The village traditionally identified with Varnavrat and the Lakshagriha of the Mahabharata.",
+    oneLineHi: "महाभारत के वारणावत और लाक्षागृह से पारंपरिक रूप से जुड़ा गाँव।",
+    about: "Barnawa, near the meeting of the Hindon and Krishna rivers in Baghpat district, is traditionally identified with Varnavrat, where the Mahabharata places the Lakshagriha, the house of lac built to trap the Pandavas. The Lakshagriha mound is a local heritage site and has been excavated by the Archaeological Survey of India.",
+    aboutHi: "बागपत ज़िले में हिंडन और कृष्णा नदियों के संगम के पास स्थित बरनावा को पारंपरिक रूप से वारणावत माना जाता है, जहाँ महाभारत के अनुसार पांडवों को फँसाने के लिए लाक्षागृह बनाया गया था। लाक्षागृह टीला एक स्थानीय धरोहर स्थल है, जिसकी भारतीय पुरातत्व सर्वेक्षण ने खुदाई की है।",
+    attractions: ["Lakshagriha mound", "Local temples and ashram", "Hindon–Krishna river confluence"],
     bestTime: "October – March",
     duration: "Day trip",
     itinerary: [day("Day visit", "Morning departure, heritage visit and return.")],
     image: img(IMAGES.ghats),
-    note: "Brief: confirm the exact site name and historical association before publishing. Kept unpublished until confirmed.",
-    published: false,
+    note: "Corrected: Barnawa is linked with Lakshagriha (Mahabharata). The Luv-Kush / Valmiki Ashram tradition belongs to Balaini, Baghpat. Owner to confirm the wording.",
   }),
   yatra({
     slug: "bageshwar-yatra", name: "Bageshwar", nameHi: "बागेश्वर", ...OTHER,
@@ -385,13 +385,13 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
     image: img(IMAGES.raftingRiver),
   }),
   city({
-    slug: "delhi", name: "Delhi", nameHi: "दिल्ली", ...DELHI,
+    slug: "delhi", name: "Delhi Sightseeing", nameHi: "दिल्ली दर्शन", ...DELHI,
     oneLine: "Discover the history, culture, architecture and vibrant spirit of India's capital.",
     oneLineHi: "भारत की राजधानी के इतिहास, संस्कृति, वास्तुकला और जीवंत माहौल को जानें।",
     about: "Discover the history, culture, architecture and vibrant spirit of India's capital through carefully planned sightseeing experiences.",
     attractions: ["Red Fort", "Qutub Minar", "India Gate", "Akshardham", "Chandni Chowk"],
     bestTime: "October – March", duration: "1–2 days",
-    itinerary: [day("Delhi sightseeing", "See the Delhi page for tour options.")],
+    itinerary: [day("Delhi sightseeing", "Choose from six Delhi Tours on the Delhi Tours page.")],
     image: img(IMAGES.indiaGate),
     href: "/delhi",
   }),
@@ -400,7 +400,7 @@ export const DEFAULT_DESTINATIONS: Destination[] = [
 /** Destination names customers can search (brief Part 11-A). */
 export const SEARCH_SUGGESTIONS = [
   "Khatu Shyam", "Salasar Balaji", "Kainchi Dham", "Jageshwar", "Haridwar", "Rishikesh", "Mathura–Vrindavan", "Ayodhya",
-  "Udaipur", "Jaisalmer", "Manali", "Kasol", "Shimla", "Almora", "Mukteshwar", "Jim Corbett", "Bageshwar",
+  "Udaipur", "Jaipur", "Jaisalmer", "Manali", "Kasol", "Shimla", "Almora", "Mukteshwar", "Jim Corbett", "Bageshwar",
   "Mussoorie", "Nainital", "Delhi",
 ];
 

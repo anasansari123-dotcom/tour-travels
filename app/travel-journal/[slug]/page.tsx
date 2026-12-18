@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogArticle from "@/components/BlogArticle";
 import { BLOGS } from "@/lib/blogs";
+import { pageMeta, shortDescription } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,12 +16,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const b = BLOGS.find((x) => x.slug === slug);
   if (!b) return {};
-  return {
-    title: b.title,
-    description: b.excerpt,
-    alternates: { canonical: `/travel-journal/${b.slug}` },
-    openGraph: { type: "article", title: b.title, description: b.excerpt, images: [{ url: b.image }], publishedTime: b.date },
-  };
+  const meta = pageMeta({ path: `/travel-journal/${b.slug}`, title: b.title, description: shortDescription(b.excerpt), keywords: [b.category, b.title], image: b.image, type: "article" });
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: b.date } };
 }
 
 export default async function BlogPostPage({ params }: Props) {
